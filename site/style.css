@@ -1,0 +1,168 @@
+@font-face {
+  font-family: "Merriweather";
+  src: url("../fonts/merriweather-latin-ext-wght-normal.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: normal;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Merriweather";
+  src: url("../fonts/merriweather-latin-ext-wght-italic.woff2") format("woff2");
+  font-weight: 300 900;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  --bg: #F2E8CF;
+  --surface: #ffffff;
+  --ink: #0F4C5C;
+  --muted: #6C534E;
+  --line: #D4E09B;
+  --accent: #754043;
+  --accent-soft: #B24C63;
+  --person: #C3BEF7;
+  --place: #F3DE8A;
+  --ship: #AAFFE5;
+  --serif: "Merriweather", Georgia, serif;
+  --sans: "Merriweather Sans", system-ui, sans-serif;
+  --width: 1080px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.6 var(--sans);
+}
+
+a { color: var(--accent); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+.wrap { max-width: var(--width); margin: 0 auto; padding: 0 24px; }
+
+.site-header {
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.site-header .wrap {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  min-height: 60px;
+  flex-wrap: wrap;
+}
+.brand {
+  font: 600 1.2rem var(--serif);
+  color: var(--ink);
+}
+.site-header nav { display: flex; gap: 20px; flex-wrap: wrap; }
+.site-header nav a { color: var(--muted); font-size: .95rem; }
+.site-header nav a[aria-current="page"],
+.site-header nav a:hover { color: var(--accent); text-decoration: none; }
+
+.intro { padding: 56px 0 32px; max-width: 760px; }
+.eyebrow {
+  margin: 0 0 8px;
+  font-size: .8rem;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--accent);
+}
+h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.25; }
+h1 { font-size: 2.2rem; margin: 0 0 16px; }
+h2 { font-size: 1.5rem; margin: 0; }
+.lead { font-size: 1.1rem; color: #3d4148; margin: 0; }
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 12px;
+  margin: 8px 0 48px;
+}
+.stat {
+  display: flex;
+  flex-direction: column;
+  padding: 16px 18px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+a.stat:hover { border-color: var(--accent); text-decoration: none; }
+.stat span {
+  font: 600 1.8rem var(--serif);
+  color: var(--ink);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+  flex-wrap: wrap;
+}
+input[type="search"] {
+  font: inherit;
+  padding: 8px 12px;
+  min-width: 280px;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--surface);
+}
+input[type="search"]:focus { outline: 2px solid var(--accent-soft); border-color: var(--accent); }
+
+.doc-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  overflow: hidden;
+  margin-bottom: 64px;
+}
+.doc-table th, .doc-table td {
+  text-align: left;
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--line);
+  vertical-align: top;
+}
+.doc-table th {
+  font-size: .8rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--muted);
+  background: #f6f4ef;
+  cursor: pointer;
+  user-select: none;
+}
+.doc-table th[aria-sort="ascending"]::after { content: " ↑"; }
+.doc-table th[aria-sort="descending"]::after { content: " ↓"; }
+.doc-table tbody tr:hover { background: #faf8f4; }
+.doc-table tr:last-child td { border-bottom: 0; }
+
+.num { text-align: right !important; font-variant-numeric: tabular-nums; }
+.nowrap { white-space: nowrap; }
+.muted { color: var(--muted); }
+
+.site-footer {
+  border-top: 1px solid var(--line);
+  padding: 24px 0 40px;
+  color: var(--muted);
+  font-size: .9rem;
+}
+.site-footer p { margin: 4px 0; }
+
+@media (max-width: 640px) {
+  h1 { font-size: 1.7rem; }
+  .doc-table th:nth-child(4), .doc-table td:nth-child(4) { display: none; }
+  input[type="search"] { min-width: 0; width: 100%; }
+}
