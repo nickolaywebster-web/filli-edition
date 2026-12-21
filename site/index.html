@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Filli Papers — A Digital Edition</title>
+  <meta name="description" content="Digital scholarly edition of documents from the personal archive of Paolo Filli, Consul General of Russia in Venice (Archivio di Stato di Venezia).">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="wrap">
+      <a class="brand" href="index.html">The Filli Papers</a>
+      <nav>
+        <a href="index.html" aria-current="page">Home</a>
+        <a href="index.html#documents">Documents</a>
+        <a href="persons.html">Persons</a>
+        <a href="places.html">Places</a>
+        <a href="ships.html">Ships</a>
+        <a href="map.html">Map</a>
+        <a href="network.html">Network</a>
+        <a href="about.html">About</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+
+    <section class="intro">
+      <p class="eyebrow">A digital scholarly edition</p>
+      <h1>Documents from the archive of Paolo Filli, Consul General of Russia in Venice</h1>
+      <p class="lead">
+        This edition presents transcriptions of documents from the personal archive of consul
+        Paolo Filli, held at the Archivio di Stato di Venezia. The texts are encoded in TEI XML,
+        with persons, places and ships identified and linked across the collection.
+      </p>
+    </section>
+
+    <section class="stats" aria-label="Collection overview">
+      <a class="stat" href="index.html#documents"><span id="n-docs">–</span>Documents</a>
+      <a class="stat" href="persons.html"><span id="n-persons">–</span>Persons</a>
+      <a class="stat" href="places.html"><span id="n-places">–</span>Places</a>
+      <a class="stat" href="ships.html"><span id="n-ships">–</span>Ships</a>
+      <div class="stat"><span id="n-years">–</span>Date range</div>
+    </section>
+
+    <section id="documents">
+      <div class="section-head">
+        <h2>Documents</h2>
+        <input id="filter" type="search" placeholder="Filter by title, shelfmark, date…" aria-label="Filter documents">
+      </div>
+      <table class="doc-table">
+        <thead>
+          <tr>
+            <th data-sort="date">Date</th>
+            <th data-sort="title">Title</th>
+            <th data-sort="shelfmark">Shelfmark</th>
+            <th data-sort="type">Type</th>
+            <th class="num" data-sort="n">Persons</th>
+          </tr>
+        </thead>
+        <tbody id="doc-rows">
+          <tr><td colspan="5" class="muted">Loading…</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <p>Transcription and encoding: Nick Webster, Ca' Foscari. Source: Archivio di Stato di Venezia, Archivio personale del console Paolo Filli.</p>
+      <p>Texts and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="about.html#cite">How to cite</a> · <a href="https://github.com/">Source on GitHub</a></p>
+    </div>
+  </footer>
+
+  <script>
+    const TYPE_LABELS = { crew_list: "Crew list", letter: "Letter" };
+
+    const fmtDate = d => {
+      if (!d) return "n.d.";
+      const [y, m, day] = d.split("-");
+      if (!m) return y;
+      const month = new Date(Date.UTC(2000, +m - 1, 1)).toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
+      return day ? `${+day} ${month} ${y}` : `${month} ${y}`;
+    };
+
+    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+
+    let docs = [];
+    let sortKey = "date", sortDir = 1;
+
+    function render() {
+      const q = document.getElementById("filter").value.trim().toLowerCase();
+      const rows = docs
+        .filter(d => !q || [d.title, d.shelfmark, d.date, d.typeLabel].join(" ").toLowerCase().includes(q))
+        .sort((a, b) => (a[sortKey] ?? "") > (b[sortKey] ?? "") ? sortDir : -sortDir);
+
+      document.getElementById("doc-rows").innerHTML = rows.length
+        ? rows.map(d => `
+            <tr>
+              <td class="nowrap">${fmtDate(d.date)}</td>
+              <td><a href="doc.html?id=${encodeURIComponent(d.id)}">${esc(d.title || d.id)}</a></td>
+              <td class="nowrap">${esc(d.shelfmark)}</td>
+              <td class="nowrap">${esc(d.typeLabel)}</td>
+              <td class="num">${d.n}</td>
+            </tr>`).join("")
+        : `<tr><td colspan="5" class="muted">No documents match your filter.</td></tr>`;
+    }
+
+    Promise.all(["docs", "persons", "places", "ships"].map(f =>
+      fetch(`data/${f}.json`).then(r => r.ok ? r.json() : (f === "docs" ? [] : {}))
+    )).then(([d, persons, places, ships]) => {
+      docs = d.map(x => ({ ...x, n: x.persons.length, typeLabel: TYPE_LABELS[x.type] || x.type || "" }));
+
+      document.getElementById("n-docs").textContent = docs.length;
+      document.getElementById("n-persons").textContent = Object.keys(persons).length;
+      document.getElementById("n-places").textContent = Object.keys(places).length;
+      document.getElementById("n-ships").textContent = Object.keys(ships).length;
+
+      const years = docs.map(x => x.date?.slice(0, 4)).filter(Boolean).sort();
+      document.getElementById("n-years").textContent =
+        years.length ? (years[0] === years.at(-1) ? years[0] : `${years[0]}–${years.at(-1)}`) : "–";
+
+      render();
+    }).catch(() => {
+      document.getElementById("doc-rows").innerHTML =
+        `<tr><td colspan="5" class="muted">Could not load data. Run scripts/extract.py and serve the site through a local web server.</td></tr>`;
+    });
+
+    document.getElementById("filter").addEventListener("input", render);
+    document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+      sortDir = sortKey === th.dataset.sort ? -sortDir : 1;
+      sortKey = th.dataset.sort;
+      document.querySelectorAll("th[data-sort]").forEach(h => h.removeAttribute("aria-sort"));
+      th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
+      render();
+    }));
+  </script>
+</body>
+</html>
