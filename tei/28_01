@@ -1,0 +1,323 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="it">Ruolo dell'equipaggio del brigantino Il Corriere Veloce, Venezia 2/14 settembre 1801</title>
+         <respStmt xml:id="NW">
+          <resp>Final manual transcription, verification and encoding</resp>
+          <name>Nick Webster</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished draft</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Venezia</settlement>
+            <repository>Archivio di Stato di Venezia</repository>
+            <collection>Archivio personale del console Paolo Filli</collection>
+            <idno type="shelfmark">b. 28, doc. 1</idno>
+          </msIdentifier>
+          <physDesc>
+            <sealDesc>
+              <seal type="wax">
+                <p>Black wax seal, lower left</p>
+              </seal>
+            </sealDesc>
+          </physDesc>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <profileDesc>
+      <calendarDesc>
+      <calendar xml:id="julian"><p>Julian calendar</p></calendar>
+      <calendar xml:id="gregorian"><p>Gregorian calendar</p></calendar>
+      </calendarDesc>
+    </profileDesc>
+    <encodingDesc>
+  <editorialDecl>
+    <p>Original spelling preserved; abbreviations expanded with choice/abbr/expan.</p>
+    <p>"di X" / "dalle X" encoded as state type="origin", without implying birth or residence.</p>
+    <p>rend="brace": items grouped by a curly brace; the label stands to its left, spanning the group.</p>
+  </editorialDecl>
+</encodingDesc>
+  </teiHeader>
+
+  <standOff>
+    <listPerson>
+      <person xml:id="paolo_filli">
+        <persName>
+          <forename>Paolo</forename>
+          <surname>Filli</surname>
+        </persName>
+        <state type="rank" when="1801">
+          <label xml:lang="it">Consigliere del Collegio</label>
+          <label xml:lang="ru">коллежский советник</label>
+        </state>
+        <occupation>Console Generale di Russia a Venezia</occupation>
+        <idno type="local">pers_0001</idno>
+      </person>
+      <person xml:id="alessandro_zaffiropulo">
+        <persName>
+          <forename>Alessandro</forename>
+          <surname>Zaffiropulo</surname>
+        </persName>
+        <nationality><placeName ref="#russia"/></nationality>
+        <state type="origin">
+          <label><placeName ref="#cefalonia">Cefalonia</placeName></label>
+        </state>
+        <occupation>capitanio</occupation>
+        <idno type="local">pers_0028</idno>
+      </person>
+      <person xml:id="andrea_vuccovich">
+        <persName>
+          <forename>Andrea</forename>
+          <surname>Vuccovich</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#bocche_cattaro">Bocche di Cattaro</placeName></label>
+        </state>
+        <occupation>pratico</occupation>
+        <idno type="local">pers_0029</idno>
+      </person>
+      <person xml:id="mattio_zizovich">
+        <persName>
+          <forename>Mattio</forename>
+          <surname>Zizovich</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#bocche_cattaro">Bocche di Cattaro</placeName></label>
+        </state>
+        <occupation>guardiano</occupation>
+        <idno type="local">pers_0030</idno>
+      </person>
+      <person xml:id="zuanne_giuseppe">
+        <persName>
+          <forename>Zuanne</forename>
+          <surname>Giuseppe</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#venezia">Venezia</placeName></label>
+        </state>
+        <occupation>dispensiere</occupation>
+        <idno type="local">pers_0031</idno>
+      </person>
+      <person xml:id="nicola_vuscovich">
+        <persName>
+          <forename>Nicola</forename>
+          <surname>Vuscovich</surname>
+        </persName>
+        <nationality><placeName ref="#russia"/></nationality>
+        <occupation>timoniere</occupation>
+        <idno type="local">pers_0032</idno>
+      </person>
+      <person xml:id="mattio_kamissicco">
+        <persName>
+          <forename>Mattio</forename>
+          <surname>Kamissicco</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#crimea">Crimea</placeName></label>
+        </state>
+        <occupation>timoniere</occupation>
+        <idno type="local">pers_0033</idno>
+      </person>
+      <person xml:id="giovanni_zaffiri">
+        <persName>
+          <forename>Giovanni</forename>
+          <surname>Zaffiri</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#cefalonia">Cefalonia</placeName></label>
+        </state>
+        <occupation>timoniere</occupation>
+        <idno type="local">pers_0034</idno>
+      </person>
+      <person xml:id="demetrio_triandafilo">
+        <persName>
+          <forename>Demetrio</forename>
+          <addName type="patronymic">di Triandafilo</addName>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#santa_maura">Santa Maura</placeName></label>
+        </state>
+        <occupation>timoniere</occupation>
+        <idno type="local">pers_0035</idno>
+      </person>
+      <person xml:id="antonio_calavria">
+        <persName>
+          <forename>Antonio</forename>
+          <surname>Calavria</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#cefalonia">Cefalonia</placeName></label>
+        </state>
+        <occupation>marinaro</occupation>
+        <idno type="local">pers_0036</idno>
+      </person>
+      <person xml:id="pietro_garizza">
+        <persName>
+          <forename>Pietro</forename>
+          <surname>Garizza</surname>
+        </persName>
+        <occupation>marinaro</occupation>
+        <idno type="local">pers_0037</idno>
+      </person>
+      <person xml:id="giuseppe_albertis">
+        <persName>
+          <forename>Giuseppe</forename>
+          <surname>Albertis</surname>
+        </persName>
+        <occupation>marinaro</occupation>
+        <idno type="local">pers_0038</idno>
+      </person>
+      <person xml:id="luigi_baldo">
+        <persName>
+          <forename>Luigi</forename>
+          <surname>Baldo</surname>
+        </persName>
+        <occupation>mozzo</occupation>
+        <idno type="local">pers_0039</idno>
+      </person>
+    </listPerson>
+
+    <listPlace>
+      <place xml:id="russia" type="state">
+        <placeName xml:lang="en">Russian Empire</placeName>
+      </place>
+      <place xml:id="venezia" type="settlement">
+        <location><geo>45.43713 12.33265</geo></location>
+        <placeName xml:lang="it">Venezia</placeName>
+        <placeName xml:lang="en">Venice</placeName>
+        <idno type="geonames">3164603</idno>
+      </place>
+      <place xml:id="livorno" type="settlement">
+        <location><geo>43.54427 10.32615</geo></location>
+        <placeName xml:lang="it">Livorno</placeName>
+        <placeName xml:lang="en">Leghorn</placeName>
+        <idno type="geonames">3174659</idno>
+      </place>
+      <place xml:id="messina" type="settlement">
+        <location><geo>38.19394 15.55256</geo></location>
+        <placeName xml:lang="it">Messina</placeName>
+        <placeName xml:lang="en">Messina</placeName>
+        <idno type="geonames">2524170</idno>
+      </place>
+      <place xml:id="trieste" type="settlement">
+        <location><geo>45.64953 13.77678</geo></location>
+        <placeName xml:lang="it">Trieste</placeName>
+        <placeName xml:lang="en">Trieste</placeName>
+        <idno type="geonames">3165185</idno>
+      </place>
+      <place xml:id="cefalonia" type="island">
+        <location><geo>38.25000 20.58333</geo></location>
+        <placeName xml:lang="it">Cefalonia</placeName>
+        <placeName xml:lang="en">Cephalonia</placeName>
+        <idno type="geonames">260311</idno>
+      </place>
+      <place xml:id="santa_maura" type="island">
+        <location><geo>38.71667 20.63333</geo></location>
+        <placeName xml:lang="it">Santa Maura</placeName>
+        <placeName xml:lang="en">Lefkada</placeName>
+        <idno type="geonames">258437</idno>
+      </place>
+      <place xml:id="bocche_cattaro" type="region">
+        <location><geo>42.40583 18.53887</geo></location>
+        <placeName xml:lang="it">Bocche di Cattaro</placeName>
+        <placeName xml:lang="en">Bay of Kotor</placeName>
+        <idno type="geonames">3197535</idno>
+      </place>
+      <place xml:id="crimea" type="region">
+        <location><geo>45.00000 34.00000</geo></location>
+        <placeName xml:lang="it">Crimea</placeName>
+        <placeName xml:lang="en">Crimea</placeName>
+        <idno type="geonames">703884</idno>
+      </place>
+    </listPlace>
+  </standOff>
+
+  <text xml:lang="it">
+    <body>
+      <div type="crew_list">
+        <head>
+          <lb n="1"/>Ruolo dell'Equipaggio del Brigantino con Bandiera
+          <lb n="2"/>Russa Mercantile Nominato <name type="ship">Il Corriere Veloce</name> Capitanio
+          <lb n="3"/><persName ref="#alessandro_zaffiropulo">Alessandro Zaffiropulo</persName>, che parte da <placeName ref="#livorno">Livorno</placeName> per <placeName ref="#messina">Messina</placeName>,
+          <lb n="4"/>e <placeName ref="#trieste">Trieste</placeName>
+        </head>
+
+        <list type="crew">
+          <item>
+            <lb n="5"/><label>Capitanio.</label>
+            <persName ref="#alessandro_zaffiropulo" role="capitanio">Alessandro Zaffiropulo</persName> Russo di <placeName ref="#cefalonia">Ceffalonia</placeName>.
+          </item>
+          <item>
+            <lb n="6"/><label>Pratico.</label>
+            <persName ref="#andrea_vuccovich" role="pratico">Andrea Vuccovich</persName> dalle <placeName ref="#bocche_cattaro">Bocche di Cataro</placeName>.
+          </item>
+          <item>
+            <lb n="7"/><label>Guardiano.</label>
+            <persName ref="#mattio_zizovich" role="guardiano">Mattio Zizovich</persName> dalle <placeName ref="#bocche_cattaro">Bocche di Cataro</placeName>.
+          </item>
+          <item>
+            <lb n="8"/><label>Dispensiere.</label>
+            <persName ref="#zuanne_giuseppe" role="dispensiere">Zuanne Giuseppe</persName> di <placeName ref="#venezia">Venezia</placeName>.
+          </item>
+          <item>
+            <label>Timonieri</label>
+            <list type="timonieri" rend="brace">
+              <item>
+                <lb n="9"/><persName ref="#nicola_vuscovich" role="timoniere">Nicola Vuscovich</persName> <choice><abbr>Sud.<hi rend="superscript">to</hi></abbr><expan>Suddito</expan></choice> Russo.
+              </item>
+              <item>
+                <lb n="10"/><persName ref="#mattio_kamissicco" role="timoniere">Mattio Kamissicco</persName> di <placeName ref="#crimea">Crimea</placeName>.
+              </item>
+              <item>
+                <lb n="11"/><persName ref="#giovanni_zaffiri" role="timoniere">Giovanni Zaffiri</persName> di <placeName ref="#cefalonia">Ceffalonia</placeName>.
+              </item>
+              <item>
+                <lb n="12"/><persName ref="#demetrio_triandafilo" role="timoniere">Demetrio di Triandafilo</persName> di <placeName ref="#santa_maura"><choice><abbr>S.<hi rend="superscript">ta</hi></abbr><expan>Santa</expan></choice> Maura</placeName>
+              </item>
+            </list>
+          </item>
+          <item>
+            <label>Marinari</label>
+            <list type="marinari" rend="brace">
+              <item>
+                <lb n="13"/><persName ref="#antonio_calavria" role="marinaro">Antonio Calavria</persName> di <placeName ref="#cefalonia">Ceffalonia</placeName>.
+              </item>
+              <item>
+                <lb n="14"/><persName ref="#pietro_garizza" role="marinaro">Pietro Garizza</persName>.
+              </item>
+              <item>
+                <lb n="15"/><persName ref="#giuseppe_albertis" role="marinaro">Giuseppe Albertis</persName>.
+              </item>
+            </list>
+          </item>
+          <item>
+            <lb n="16"/><label>Mozzo.</label>
+            <persName ref="#luigi_baldo" role="mozzo">Luigi Baldo</persName>.
+          </item>
+        </list>
+
+        <closer>
+          <dateline>
+            <lb n="17"/><placeName ref="#venezia">Venezia</placeName> li <date when="1801-09-14"><date calendar="#julian" datingMethod="#julian" when-custom="1801-09-02"><hi rend="superscript">2</hi></date>/<date calendar="#gregorian" when="1801-09-14">14</date> Settembre 1801</date>.
+          </dateline>
+          <signed>
+            <lb n="18"/>Consigliere del Colleggio, e General
+            <lb n="19"/>Console <persName ref="#paolo_filli">Paolo de Filli</persName>
+          </signed>
+        </closer>
+
+        <figure type="seal">
+          <figDesc>black wax seal</figDesc>
+        </figure>
+      </div>
+    </body>
+  </text>
+</TEI>
