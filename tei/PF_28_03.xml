@@ -162,14 +162,14 @@
           <figDesc>engraved Austrian double-headed eagle</figDesc>
         </figure>
         <head>
-          <lb n="1"/>IN NOME DI <rs type="person" ref="#francis_ii">SUA MAESTA'
+          <lb n="1"/>IN NOME DI <persName ref="#francis_ii">SUA MAESTA'
           <lb n="2"/>IMPERIALE, E REALE
-          <lb n="3"/>APOSTOLICA</rs>.
+          <lb n="3"/>APOSTOLICA</persName>.
         </head>
         <p>
           <lb n="4"/>Si ordina a tutte le Autorità sì Civili, che Militari dipendenti dalla prefata
           <lb n="5"/>MAESTA' SUA, e si chiede a tutte le Autorità sì Civili, che Militari di-<lb n="6" break="no"/>pendenti da altra Potenza di lasciar passare liberamente senza alcuna mole-<lb n="7" break="no"/>stia, o impedimento, ma anzi di prestare in qualunque occorrenza ogni mag-<lb n="8" break="no"/>giore assistenza, e favore a <seg type="ms"><choice><abbr>S. E.</abbr><expan>Sua Eccellenza</expan></choice> il <choice><abbr>Sig.r</abbr><expan>Signor</expan></choice> Conte <persName ref="#giorgio_mocenigo">Giorgio <hi rend="underline">Mocenigo</hi></persName> Consigliere di
-          <lb n="9"/>Stato di <rs type="person" ref="#alexander_i">Sua Maestà Imperiale di tutte le Russie</rs></seg>
+          <lb n="9"/>Stato di <persName ref="#alexander_i">Sua Maestà Imperiale di tutte le Russie</persName></seg>
           <lb n="10"/>che parte da questa Città per <seg type="ms"><placeName ref="#pietroburgo">Pietroburgo</placeName> passando per <placeName ref="#venezia">Venezia</placeName> e <placeName ref="#vienna">Vienna</placeName> con
           <lb n="11"/>una persona di servizio</seg>
           <lb n="12"/>e a cui si rilascia a tale effetto il presente Passaporto.

@@ -160,8 +160,8 @@
         <pb n="1r"/>
         <ab type="number"><lb n="1"/><seg type="ms"><choice><abbr>N.o</abbr><expan>Numéro</expan></choice> 56</seg></ab>
         <p>
-          <lb n="2"/>Nous <persName ref="#paolo_filli">Paul de Filli</persName> Conseiller de Collège de <rs type="person" ref="#alexander_i">Sa Majesté
-          <lb n="3"/>Impériale L'EMPEREUR ET AUTOCRATEUR de toutes les Russies</rs>, et Son
+          <lb n="2"/>Nous <persName ref="#paolo_filli">Paul de Filli</persName> Conseiller de Collège de <persName ref="#alexander_i">Sa Majesté
+          <lb n="3"/>Impériale L'EMPEREUR ET AUTOCRATEUR de toutes les Russies</persName>, et Son
           <lb n="4"/>Consul Général à <placeName ref="#venezia">Venise</placeName>, et dans tous les Pays adjacens &amp;c. &amp;c.
           <lb n="5"/>Prions et Requerons au Nom de Sa Majesté Impériale Messi-<lb n="6" break="no"/>eurs les Amiraux, Gouverneurs, Généraux, Commandans, Magistrats, et
           <lb n="7"/>autres Officiers tant Civils que Militaires des Souverains, et Etats Amis
