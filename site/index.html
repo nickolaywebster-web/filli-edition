@@ -3,52 +3,49 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>The Filli Papers — A Digital Edition</title>
-  <meta name="description" content="Digital scholarly edition of documents from the personal archive of Paolo Filli, Consul General of Russia in Venice (Archivio di Stato di Venezia).">
+  <title>The Filli Papers</title>
+  <link rel="icon" href="img/logo.svg">
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
 
-  <header class="site-header">
-    <div class="wrap">
-      <a class="brand" href="index.html">The Filli Papers</a>
-      <nav>
-        <a href="index.html" aria-current="page">Home</a>
-        <a href="index.html#documents">Documents</a>
-        <a href="persons.html">Persons</a>
-        <a href="places.html">Places</a>
-        <a href="ships.html">Ships</a>
-        <a href="map.html">Map</a>
-        <a href="network.html">Network</a>
-        <a href="about.html">About</a>
-      </nav>
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt=""></a>
+    <div>
+      <h1><a href="index.html">The Filli Papers</a></h1>
+      <p class="subtitle">A digital scholarly edition</p>
     </div>
-  </header>
+  </div>
+</header>
 
-  <main class="wrap">
+<nav class="menubar">
+  <div class="wrap">
+    <a href="index.html" class="active">Home</a>
+    <a href="persons.html">Persons</a>
+    <a href="places.html">Places</a>
+    <a href="ships.html">Ships</a>
+    <a href="map.html">Map</a>
+    <a href="network.html">Network</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
 
-    <section class="intro">
-      <p class="eyebrow">A digital scholarly edition</p>
-      <h1>Documents from the archive of Paolo Filli, Consul General of Russia in Venice</h1>
-      <p class="lead">
-        This edition presents transcriptions of documents from the personal archive of consul
-        Paolo Filli, held at the Archivio di Stato di Venezia. The texts are encoded in TEI XML,
-        with persons, places and ships identified and linked across the collection.
-      </p>
-    </section>
+<main class="wrap">
 
-    <section class="stats" aria-label="Collection overview">
-      <a class="stat" href="index.html#documents"><span id="n-docs">–</span>Documents</a>
-      <a class="stat" href="persons.html"><span id="n-persons">–</span>Persons</a>
-      <a class="stat" href="places.html"><span id="n-places">–</span>Places</a>
-      <a class="stat" href="ships.html"><span id="n-ships">–</span>Ships</a>
-      <div class="stat"><span id="n-years">–</span>Date range</div>
-    </section>
-
-    <section id="documents">
-      <div class="section-head">
-        <h2>Documents</h2>
-        <input id="filter" type="search" placeholder="Filter by title, shelfmark, date…" aria-label="Filter documents">
+  <section class="intro">
+    <p>
+      Documents from the archive of Paolo Filli, Consul General of Russia in Venice,
+      held at the Archivio di Stato di Venezia. [Your introduction.]
+    </p>
+    <ul class="counts">
+      <li><b id="n-docs">–</b> documents</li>
+      <li><b id="n-persons">–</b> persons</li>
+      <li><b id="n-places">–</b> places</li>
+      <li><b id="n-ships">–</b> ships</li>
+      <li><b id="n-years">–</b></li>
+    </ul>
+  </section>
       </div>
       <table class="doc-table">
         <thead>
@@ -107,6 +104,16 @@
               <td class="num">${d.n}</td>
             </tr>`).join("")
         : `<tr><td colspan="5" class="muted">No documents match your filter.</td></tr>`;
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><i>The Filli Papers.</i> Edited by [Your name]. Encoded in TEI P5. Version 0.1, December 2026.</p>
+    <p>Texts and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="about.html#cite">How to cite</a> · <a href="https://github.com/">Source files</a></p>
+  </div>
+</footer>
+
     }
 
     Promise.all(["docs", "persons", "places", "ships"].map(f =>

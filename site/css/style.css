@@ -218,7 +218,7 @@ table.inventory {
   width: 100%;
   border-collapse: collapse;
   background: var(--surface);
-  border: 1px solid var(--line);
+  border: 1px solid #B9A994;
   font-size: .95rem;
   font-variant-numeric: lining-nums tabular-nums;
 }
@@ -231,12 +231,13 @@ table.inventory {
   cursor: pointer;
   user-select: none;
   white-space: nowrap;
+  border: 1px solid #4A3C45;
 }
 .inventory th[aria-sort="ascending"]::after { content: " ▲"; font-size: .7em; color: var(--apricot); }
 .inventory th[aria-sort="descending"]::after { content: " ▼"; font-size: .7em; color: var(--apricot); }
 .inventory td {
   padding: 12px 14px;
-  border-bottom: 1px solid var(--line);
+  border: 1px solid #D9C7B0;
   vertical-align: top;
 }
 .inventory tbody tr:nth-child(even) { background: #FBF3E9; }
