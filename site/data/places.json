@@ -6,6 +6,7 @@
   },
   "type": "state",
   "coords": null,
+  "note": null,
   "idno": {},
   "docs": [],
   "origin_of": [],
@@ -15,7 +16,7 @@
   ]
  },
  "venezia": {
-  "name": "Venice",
+  "name": "Venezia",
   "names": {
    "it": "Venezia",
    "en": "Venice"
@@ -25,6 +26,7 @@
    45.43713,
    12.33265
   ],
+  "note": null,
   "idno": {
    "geonames": "3164603"
   },
@@ -40,7 +42,7 @@
   "nationality_of": []
  },
  "livorno": {
-  "name": "Leghorn",
+  "name": "Livorno",
   "names": {
    "it": "Livorno",
    "en": "Leghorn"
@@ -50,6 +52,7 @@
    43.54427,
    10.32615
   ],
+  "note": null,
   "idno": {
    "geonames": "3174659"
   },
@@ -70,6 +73,7 @@
    38.19394,
    15.55256
   ],
+  "note": null,
   "idno": {
    "geonames": "2524170"
   },
@@ -90,6 +94,7 @@
    45.64953,
    13.77678
   ],
+  "note": null,
   "idno": {
    "geonames": "3165185"
   },
@@ -101,7 +106,7 @@
   "nationality_of": []
  },
  "cefalonia": {
-  "name": "Cephalonia",
+  "name": "Cefalonia",
   "names": {
    "it": "Cefalonia",
    "en": "Cephalonia"
@@ -111,6 +116,7 @@
    38.25,
    20.58333
   ],
+  "note": null,
   "idno": {
    "geonames": "260311"
   },
@@ -125,7 +131,7 @@
   "nationality_of": []
  },
  "santa_maura": {
-  "name": "Lefkada",
+  "name": "Santa Maura",
   "names": {
    "it": "Santa Maura",
    "en": "Lefkada"
@@ -135,6 +141,7 @@
    38.71667,
    20.63333
   ],
+  "note": null,
   "idno": {
    "geonames": "258437"
   },
@@ -147,7 +154,7 @@
   "nationality_of": []
  },
  "bocche_cattaro": {
-  "name": "Bay of Kotor",
+  "name": "Bocche di Cattaro",
   "names": {
    "it": "Bocche di Cattaro",
    "en": "Bay of Kotor"
@@ -157,6 +164,7 @@
    42.40583,
    18.53887
   ],
+  "note": null,
   "idno": {
    "geonames": "3197535"
   },
@@ -180,6 +188,7 @@
    45.0,
    34.0
   ],
+  "note": null,
   "idno": {
    "geonames": "703884"
   },
@@ -192,7 +201,7 @@
   "nationality_of": []
  },
  "corfu": {
-  "name": "Corfu",
+  "name": "Corfù",
   "names": {
    "it": "Corfù",
    "en": "Corfu"
@@ -202,6 +211,7 @@
    39.59828,
    19.85231
   ],
+  "note": null,
   "idno": {
    "geonames": "2463678"
   },
@@ -223,6 +233,7 @@
    45.91389,
    13.37778
   ],
+  "note": "Seat of an Austrian border customs office (Einbruchszollamt) on the road from Venice to Trieste. Identified with Nogaredo al Torre (San Vito al Torre, Friuli) as probable; not confirmed.",
   "idno": {
    "geonames": "3217442"
   },
@@ -233,7 +244,7 @@
   "nationality_of": []
  },
  "roma": {
-  "name": "Rome",
+  "name": "Roma",
   "names": {
    "it": "Roma",
    "en": "Rome"
@@ -243,6 +254,7 @@
    41.89193,
    12.51133
   ],
+  "note": null,
   "idno": {
    "geonames": "3169070"
   },
@@ -253,7 +265,7 @@
   "nationality_of": []
  },
  "pietroburgo": {
-  "name": "Saint Petersburg",
+  "name": "Pietroburgo",
   "names": {
    "it": "Pietroburgo",
    "en": "Saint Petersburg"
@@ -263,6 +275,7 @@
    59.93863,
    30.31413
   ],
+  "note": null,
   "idno": {
    "geonames": "498817"
   },
@@ -283,6 +296,7 @@
    48.20849,
    16.37208
   ],
+  "note": null,
   "idno": {
    "geonames": "2761369"
   },
@@ -293,7 +307,7 @@
   "nationality_of": []
  },
  "padova": {
-  "name": "Padua",
+  "name": "Padova",
   "names": {
    "it": "Padova",
    "en": "Padua"
@@ -303,6 +317,7 @@
    45.40797,
    11.88586
   ],
+  "note": null,
   "idno": {
    "geonames": "3171728"
   },
@@ -324,6 +339,7 @@
    44.79935,
    10.32618
   ],
+  "note": null,
   "idno": {
    "geonames": "3171457"
   },
@@ -344,6 +360,7 @@
    43.84369,
    10.50447
   ],
+  "note": null,
   "idno": {
    "geonames": "3174530"
   },
@@ -356,7 +373,7 @@
   "nationality_of": []
  },
  "bizcaya": {
-  "name": "Biscay",
+  "name": "Vizcaya",
   "names": {
    "es": "Vizcaya",
    "en": "Biscay"
@@ -366,6 +383,7 @@
    43.25,
    -2.91667
   ],
+  "note": null,
   "idno": {
    "geonames": "3104469"
   },
@@ -385,6 +403,7 @@
    39.76,
    -98.5
   ],
+  "note": null,
   "idno": {
    "geonames": "6252001"
   },
@@ -405,6 +424,7 @@
    44.49381,
    11.33875
   ],
+  "note": null,
   "idno": {
    "geonames": "3181928"
   },
@@ -425,6 +445,7 @@
    44.83804,
    11.62057
   ],
+  "note": null,
   "idno": {
    "geonames": "3177090"
   },
@@ -445,6 +466,7 @@
    45.06982,
    11.79022
   ],
+  "note": null,
   "idno": {
    "geonames": "3168843"
   },
@@ -465,6 +487,7 @@
    45.0,
    11.75
   ],
+  "note": null,
   "idno": {
    "geonames": "3170393"
   },
@@ -484,6 +507,7 @@
    45.10809,
    11.78271
   ],
+  "note": "Austrian post at the crossing of the Adige; identified with Boara Pisani (left bank), as opposed to Boara Polesine on the right bank.",
   "idno": {
    "geonames": "6535591"
   },

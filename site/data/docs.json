@@ -2,6 +2,7 @@
  {
   "id": "PF_28_03",
   "title": "Passaporto austriaco per il conte Giorgio Mocenigo, Roma 13 luglio 1801",
+  "summary": "Passport issued in Rome by the Austrian legation to the Holy See for count Giorgio Mocenigo, Russian State Councillor, travelling to St Petersburg via Venice and Vienna with one servant; police visa of Padua (5 August 1801) and a note dated 6 August 1801 on the verso.",
   "shelfmark": "b. 28, doc. 3",
   "type": "passport",
   "date": "1801-07-13",
@@ -25,11 +26,16 @@
    "roma",
    "padova"
   ],
-  "orgs": []
+  "orgs": [],
+  "langs": [
+   "it"
+  ],
+  "text": "IN NOME DI SUA MAESTA' IMPERIALE, E REALE APOSTOLICA. Si ordina a tutte le Autorità sì Civili, che Militari dipendenti dalla prefata MAESTA' SUA, e si chiede a tutte le Autorità sì Civili, che Militari di- pendenti da altra Potenza di lasciar passare liberamente senza alcuna mole- stia, o impedimento, ma anzi di prestare in qualunque occorrenza ogni mag- giore assistenza, e favore a Sua Eccellenza il Signor Conte Giorgio Mocenigo Consigliere di Stato di Sua Maestà Imperiale di tutte le Russie che parte da questa Città per Pietroburgo passando per Venezia e Vienna con una persona di servizio e a cui si rilascia a tale effetto il presente Passaporto. Dato in Roma dall'Imperiale Regio Palazzo li 13 di Iuglio 1801. Filippo Mas Ghisilieri Inviato interino di Sua Maestà presso la Santa Sede Vaglia pel suo Viaggio GRATIS Fr. Brunati 6. Ag.to 1801 Porto Ancoretta Numero 3. Adì 5. Agosto 1801 Padova. Visto dalla Polizia, e rimesso per Venezia. Lavangoni g. delegato"
  },
  {
   "id": "PF_28_04",
   "title": "Pasaporte español para el marqués Juan Bautista Orsucci, Parma 28 de julio de 1801",
+  "summary": "Passport issued in Parma by the Spanish envoy Nicolás Blasco de Orozco to Giovanni Battista (Juan Bautista) Orsucci of Lucca, travelling to Venice with one servant, valid for the outward and return journey; eight visas on the verso recording the route Bologna – Ferrara – Rovigo – Boara – Padua (1–5 August 1801).",
   "shelfmark": "b. 28, doc. 4",
   "type": "passport",
   "date": "1801-07-28",
@@ -63,11 +69,19 @@
    "padova",
    "boara"
   ],
-  "orgs": []
+  "orgs": [],
+  "langs": [
+   "es",
+   "it",
+   "fr",
+   "mul"
+  ],
+  "text": "Don Nicolás Blasco de Orozco, Gomez de la Torre, de la Peña, y Xaraveilia, Caballero del Orden de San Juan de Jerusalim, Rexidor del muy noble, y muy Leal Señorío de Bizcaya, Gen- tilhombre de Cámara con exercicio del Serenisimo Señor Infante Don Fernando de Borbon, del Consejo de Su Magestad, y Su Enviado Extraordinario, y Ministro Plenipotenciario a los Estados Unidos de la America Septentrional y actualmente con comision en la corte de Parma Por quanto conviene al servicio del Rey, doy pasaporte al Señor Marquis Don Juan Bautista Orsucci, natural de Lucca, que pasa á Venecia por asuntos propios, con un criado para pasar á dicha Venecia —— y Suplico á los Governadores, Comandantes, y Justizias de los Payses estrangeros, y á los de los dominios del Rey prevengo, no pongan impedimento alguno en su viage al citado Señor Marqués Orsucci antes bien le presten et auxilio, que necesitare. En Parma á 28 de Julio 1801 Firma del interesado: Conte Gianbattista Orsucci Gratis vale por ida y buelta Don Nicolas Blasco de Orozco Joaquin Sisperti, Secretario Libertà Eguaglianza Bologna li tredici Termidoro Anno 9.o Repubblicano Visto Buono per andare a Ferrara, e vaglia anche per dimorare in questa commune giorni tre L. Bottrigari Vu au bureau de la Place de Bologne le 14 Thermidor an 9. PLACE DE BOLOGNE République Française pour le Commandant Vu par le Commandant d' armes à Ferrare le 26 Ther- midor an 9 Vu au Bureau de l'Etat Major Général de la 2.eme Division Ferrare le 16 Thermidor Chaudron-Rousseau Vu passer à Rovigo, le 17 Thermidor an 9. le Général de Brigade Commandant la Polésine Delilo primi Rovigo 17 Termidoro anno 9.o Veduto dalla Sezione di Polizia, a rimesso per Padova Avanzi Delegato vidi Boara li 5 Aug. 801. Milacara Lieutenant Adì 5. Agosto 1801 Padova. Visto dalla Polizia, e rimesso per Venezia. Lavangoni g. delegato"
  },
  {
   "id": "PF_28_01",
   "title": "Ruolo dell'equipaggio del brigantino Il Corriere Veloce, Venezia 2/14 settembre 1801",
+  "summary": null,
   "shelfmark": "b. 28, doc. 1",
   "type": "crew_list",
   "date": "1801-09-14",
@@ -159,11 +173,16 @@
    "crimea",
    "santa_maura"
   ],
-  "orgs": []
+  "orgs": [],
+  "langs": [
+   "it"
+  ],
+  "text": "Ruolo dell'Equipaggio del Brigantino con Bandiera Russa Mercantile Nominato Il Corriere Veloce Capitanio Alessandro Zaffiropulo, che parte da Livorno per Messina, e Trieste Capitanio. Alessandro Zaffiropulo Russo di Ceffalonia. Pratico. Andrea Vuccovich dalle Bocche di Cataro. Guardiano. Mattio Zizovich dalle Bocche di Cataro. Dispensiere. Zuanne Giuseppe di Venezia. Timonieri Nicola Vuscovich Suddito Russo. Mattio Kamissicco di Crimea. Giovanni Zaffiri di Ceffalonia. Demetrio di Triandafilo di Santa Maura Marinari Antonio Calavria di Ceffalonia. Pietro Garizza. Giuseppe Albertis. Mozzo. Luigi Baldo. Venezia li 2/14 Settembre 1801. Consigliere del Colleggio, e General Console Paolo de Filli"
  },
  {
   "id": "PF_28_02",
   "title": "Passeport pour Etienne Rodostamo, Venise 27 août / 8 septembre 1802",
+  "summary": "Passport no. 56 issued by the Russian consul general Paolo de Filli to Etienne Rodostamo, noble of Corfu, for a journey from Venice to Trieste and back; five visas on the verso (10–18 September 1802).",
   "shelfmark": "b. 28, doc. 2",
   "type": "passport",
   "date": "1802-09-08",
@@ -186,6 +205,12 @@
    "trieste",
    "nogaredo"
   ],
-  "orgs": []
+  "orgs": [],
+  "langs": [
+   "fr",
+   "de",
+   "it"
+  ],
+  "text": "Numéro 56 Nous Paul de Filli Conseiller de Collège de Sa Majesté Impériale L'EMPEREUR ET AUTOCRATEUR de toutes les Russies, et Son Consul Général à Venise, et dans tous les Pays adjacens &c. &c. Prions et Requerons au Nom de Sa Majesté Impériale Messi- eurs les Amiraux, Gouverneurs, Généraux, Commandans, Magistrats, et autres Officiers tant Civils que Militaires des Souverains, et Etats Amis et Alliés de Sa Majesté Impériale non seulement de laisser li- brement passer Monsieur Etienne Rodostamo Noble de Corfou pour aller à Trieste, et revenir à Venise Sans lui apporter, ni permettre qu'il lui soit apporté aucun empêchement; mais aussi de lui prêter tous les secours, et toutes les assistences dont il pourra avoir besoin dans son Voyage, ainsi qu'il se pratique entre les Puis- sances Amies; ce que Nous promettons de réciproquer en pareille occasion. En foi de quoi Nous avons signé le présent Passeport, au quel Nous avons fait apposer le Sceau de Nos Armes. Venise ce 27 Août / 8 Septembre 1802 Paul de Filli Vid. Kaiserlich Königliches Einbaruchszollamt Nogarendo am 10 7b 802. V.o Gibrind den 11 7b 802 Antottoi den 11 7bre 802 Visto li 14 7bre 1802 in Trieste e viene rimesso per Venezia di Polizia Santolini V.o Kaiserlich Königliches Zollamt den 18 7bre 1802 Fischer"
  }
 ]

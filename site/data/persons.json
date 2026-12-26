@@ -17,6 +17,9 @@
     }
    }
   ],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0001"
   },
@@ -40,6 +43,9 @@
    "cefalonia"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0028"
   },
@@ -67,6 +73,9 @@
    "bocche_cattaro"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0029"
   },
@@ -94,6 +103,9 @@
    "bocche_cattaro"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0030"
   },
@@ -121,6 +133,9 @@
    "venezia"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0031"
   },
@@ -148,6 +163,9 @@
   ],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0032"
   },
@@ -175,6 +193,9 @@
    "crimea"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0033"
   },
@@ -202,6 +223,9 @@
    "cefalonia"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0034"
   },
@@ -229,6 +253,9 @@
    "santa_maura"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0035"
   },
@@ -256,6 +283,9 @@
    "cefalonia"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0036"
   },
@@ -281,6 +311,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0037"
   },
@@ -306,6 +339,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0038"
   },
@@ -331,6 +367,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0039"
   },
@@ -356,6 +395,9 @@
    "corfu"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Called \"Noble de Corfou\". Forename only in its French form.",
   "idno": {
    "local": "pers_0040"
   },
@@ -372,6 +414,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": "1777-12-23",
+  "death": "1825-12-01",
+  "note": null,
   "idno": {
    "local": "pers_0041",
    "wikidata": "Q15193"
@@ -390,6 +435,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Signs visa 2 (11 Sept 1802). Reading uncertain; alternatives Antolloi, Antotto.",
   "idno": {
    "local": "pers_0052"
   },
@@ -406,6 +454,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Signs the police visa at Trieste (14 Sept 1802).",
   "idno": {
    "local": "pers_0053"
   },
@@ -422,6 +473,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Signs the customs visa of 18 Sept 1802. Reading uncertain.",
   "idno": {
    "local": "pers_0054"
   },
@@ -446,6 +500,9 @@
     }
    }
   ],
+  "birth": null,
+  "death": null,
+  "note": "Travels from Rome to St Petersburg via Venice and Vienna with one servant (July–August 1801), together with Giovanni Battista Orsucci (cf. PF_28_04).",
   "idno": {
    "local": "pers_0043"
   },
@@ -464,6 +521,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Signs \"Fil.o Mas Ghisilieri\"; \"Mas\" possibly an abbreviation of Marchese.",
   "idno": {
    "local": "pers_0044"
   },
@@ -480,6 +540,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Countersigns \"Fr. Brunati\" under GRATIS; forename (Francesco?) not confirmed.",
   "idno": {
    "local": "pers_0045"
   },
@@ -496,6 +559,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": "1768-02-12",
+  "death": "1835-03-02",
+  "note": null,
   "idno": {
    "local": "pers_0042",
    "wikidata": "Q130834"
@@ -515,6 +581,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Signs the police visas of Padua of 5 August 1801 on PF_28_03 and PF_28_04.",
   "idno": {
    "local": "pers_0051"
   },
@@ -534,6 +603,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Full style on the passport: Gómez de la Torre, de la Peña [?], y Xaraveilia; knight of the Order of St John of Jerusalem; regidor of the Señorío de Vizcaya; gentilhombre de cámara of the Infante Don Fernando de Borbón; member of the King's Council.",
   "idno": {
    "local": "pers_0047"
   },
@@ -552,6 +624,9 @@
    "lucca"
   ],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Called \"Marquis\" / \"Marq.\" in the passport; signs himself \"Conte Gianba.ta Orsucci\". Travels to Venice \"por asuntos propios, con un criado\", together with Giorgio Mocenigo (cf. PF_28_03).",
   "idno": {
    "local": "pers_0048"
   },
@@ -570,6 +645,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0046"
   },
@@ -586,6 +664,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Named in Blasco de Orozco's style. Identification with Ferdinand, Duke of Parma, to be confirmed; Wikidata to add.",
   "idno": {
    "local": "pers_0055"
   },
@@ -604,6 +685,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0056"
   },
@@ -622,6 +706,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Identity (which member of the Chaudron-Rousseau family) to be checked.",
   "idno": {
    "local": "pers_0057"
   },
@@ -638,6 +725,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": "Signs the French visa at Rovigo under \"le G.al de B.de Com.t la Polésine\": either the general himself or an officer signing for him.",
   "idno": {
    "local": "pers_0058"
   },
@@ -656,6 +746,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0059"
   },
@@ -674,6 +767,9 @@
   "nationality": [],
   "origin": [],
   "rank": [],
+  "birth": null,
+  "death": null,
+  "note": null,
   "idno": {
    "local": "pers_0060"
   },
