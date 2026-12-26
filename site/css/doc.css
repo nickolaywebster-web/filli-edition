@@ -161,3 +161,12 @@ table.meta { border-collapse: collapse; width: 100%; font-size: .9rem; margin-bo
   #text { padding-left: 48px; }
   #text.lines .ln { width: 32px; }
 }
+
+.map-box { padding-bottom: 16px; }
+#doc-map {
+  height: 260px;
+  border: 1px solid #B9A994;
+  background: #F2EDE6;
+}
+#doc-map .leaflet-tooltip { font-family: "Merriweather", Georgia, serif; font-size: .75rem; }
+#doc-map .leaflet-control-attribution { font-size: .6rem; }

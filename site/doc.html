@@ -6,6 +6,7 @@
   <title>Document — The Filli Papers</title>
   <link rel="icon" href="img/logo.svg">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="js/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/doc.css">
 </head>
 <body>
@@ -56,6 +57,15 @@
     </article>
 
     <aside class="doc-side">
+      <div class="side-box map-box" id="map-box" hidden>
+        <h3>Places in this document</h3>
+        <div id="doc-map"></div>
+      </div>
+
+      <div class="side-box" id="card">
+        <p class="muted">Click a highlighted name or a point on the map to see details.</p>
+      </div>
+
       <div class="side-box">
         <h3>Display</h3>
         <label><input type="checkbox" id="opt-lines" checked> Original line breaks</label>
@@ -69,10 +79,6 @@
         <span class="swatch place">Place</span>
         <span class="swatch ship">Ship</span>
         <span class="swatch org">Organisation</span>
-      </div>
-
-      <div class="side-box" id="card">
-        <p class="muted">Click a highlighted name to see details.</p>
       </div>
     </aside>
 
@@ -88,6 +94,7 @@
 </footer>
 
 <script src="js/CETEI.js"></script>
+<script src="js/leaflet/leaflet.js"></script>
 <script>
   const TYPE_LABELS = { crew_list: "Crew list", passport: "Passport", letter: "Letter", visa: "Visa" };
   const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
@@ -284,11 +291,62 @@
     if (summary) rows.push(["Summary", esc(summary)]);
     const phys = [...xml.querySelectorAll("physDesc p")].map(p => p.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
     if (phys.length) rows.push(["Description", phys.map(esc).join(" ")]);
-    const resp = [...xml.querySelectorAll("titleStmt > respStmt")].map(r => `${esc(r.querySelector("name")?.textContent.trim() || "")} <span class="muted">(${r.querySelector("resp")?.textContent.trim() || ""})</span>`);
-    if (resp.length) rows.push(["Responsibility", resp.join("<br>")]);
     rows.push(["Source file", `<a href="../tei/${encodeURIComponent(id)}.xml" download>Download TEI XML</a>`]);
 
     $("meta-rows").innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  }
+
+  let map = null;
+  const markers = {};
+  const MARKER = { radius: 7, color: "#2F242C", weight: 1.5, fillColor: "#FF5400", fillOpacity: .9 };
+  const MARKER_ON = { radius: 10, color: "#2F242C", weight: 2.5, fillColor: "#2F242C", fillOpacity: 1 };
+
+  function initMap(d) {
+    const ids = (d?.places || []).filter(p => DATA.places[p]?.coords);
+    if (!ids.length || !window.L) return;
+    $("map-box").hidden = false;
+
+    map = L.map("doc-map", { scrollWheelZoom: false, attributionControl: true });
+    L.tileLayer("https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png", {
+      maxZoom: 18,
+      subdomains: "abcd",
+      attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> &copy; <a href="https://carto.com/attributions">CARTO</a>'
+    }).addTo(map);
+
+    const mentions = {};
+    document.querySelectorAll("#text .ent.place").forEach(el => mentions[el.dataset.id] = (mentions[el.dataset.id] || 0) + 1);
+
+    const route = (d.route || []).filter(p => DATA.places[p]?.coords).map(p => DATA.places[p].coords);
+    if (route.length > 1) {
+      L.polyline(route, { color: "#2F242C", weight: 2, dashArray: "5 6", opacity: .7 }).addTo(map);
+    }
+
+    ids.forEach(pid => {
+      const pl = DATA.places[pid];
+      const n = mentions[pid] || 0;
+      const m = L.circleMarker(pl.coords, MARKER).addTo(map);
+      m.bindTooltip(`${esc(pl.name)}${n ? ` · ${n} mention${n === 1 ? "" : "s"}` : ""}`, { direction: "top", offset: [0, -6] });
+      m.on("click", () => selectPlace(pid, true));
+      markers[pid] = m;
+    });
+
+    const bounds = L.latLngBounds(ids.map(p => DATA.places[p].coords));
+    if (ids.length === 1) map.setView(bounds.getCenter(), 7);
+    else map.fitBounds(bounds, { padding: [24, 24], maxZoom: 8 });
+    setTimeout(() => map.invalidateSize(), 100);
+  }
+
+  function selectPlace(pid, fromMap) {
+    Object.entries(markers).forEach(([k, m]) => {
+      m.setStyle(k === pid ? MARKER_ON : MARKER);
+      if (k === pid) m.bringToFront();
+    });
+    if (markers[pid] && !fromMap) map.panTo(markers[pid].getLatLng());
+    document.querySelectorAll(".ent.selected").forEach(x => x.classList.remove("selected"));
+    const hits = document.querySelectorAll(`.ent[data-id="${pid}"]`);
+    hits.forEach(x => x.classList.add("selected"));
+    if (fromMap && hits.length) hits[0].scrollIntoView({ behavior: "smooth", block: "center" });
+    showCard("place", pid);
   }
 
   function renderPrevNext() {
@@ -323,14 +381,22 @@
       if (!text) return;
       prepareText(text);
       $("text").appendChild(text);
+      initMap(DATA.docs.find(x => x.id === id));
     });
   }
 
   document.addEventListener("click", e => {
     const ent = e.target.closest(".ent");
     const link = e.target.closest(".card-link");
-    if (link) { e.preventDefault(); showCard(link.dataset.kind, link.dataset.id); return; }
+    if (link) {
+      e.preventDefault();
+      if (link.dataset.kind === "place" && markers[link.dataset.id]) selectPlace(link.dataset.id, false);
+      else showCard(link.dataset.kind, link.dataset.id);
+      return;
+    }
+    if (ent && ent.dataset.kind === "place") { selectPlace(ent.dataset.id, false); return; }
     if (ent) {
+      Object.values(markers).forEach(m => m.setStyle(MARKER));
       document.querySelectorAll(".ent.selected").forEach(x => x.classList.remove("selected"));
       document.querySelectorAll(`.ent[data-id="${ent.dataset.id}"]`).forEach(x => x.classList.add("selected"));
       showCard(ent.dataset.kind, ent.dataset.id);
