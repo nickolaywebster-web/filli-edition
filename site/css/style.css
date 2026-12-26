@@ -146,7 +146,8 @@ a:hover { color: var(--ink); text-decoration-color: var(--orange); }
 
 main.wrap { padding-top: 28px; padding-bottom: 48px; flex: 1 0 auto; width: 100%; }
 
-.intro p { max-width: 70ch; margin: 0 0 14px; }
+.intro p { max-width: 95ch; margin: 0 0 14px; }
+.counts .years { margin-left: auto; }
 
 .counts {
   display: flex;
