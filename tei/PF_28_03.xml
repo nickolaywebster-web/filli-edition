@@ -1,0 +1,220 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="it">Passaporto austriaco per il conte Giorgio Mocenigo, Roma 13 luglio 1801</title>
+        <respStmt xml:id="NW">
+          <resp>Final manual transcription, verification and encoding</resp>
+          <name>Nick Webster</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished draft</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Venezia</settlement>
+            <repository>Archivio di Stato di Venezia</repository>
+            <collection>Archivio personale del console Paolo Filli</collection>
+            <idno type="shelfmark">b. 28, doc. 3</idno>
+          </msIdentifier>
+          <msContents>
+            <summary>Passport issued in Rome by the Austrian legation to the Holy See for count Giorgio Mocenigo, Russian State Councillor, travelling to St Petersburg via Venice and Vienna with one servant; police visa of Padua (5 August 1801) and a note dated 6 August 1801 on the verso.</summary>
+          </msContents>
+          <physDesc>
+            <objectDesc form="sheet">
+              <supportDesc>
+                <support>
+                  <p>Printed passport form in Italian with engraved Austrian double-headed eagle, completed by hand.</p>
+                </support>
+              </supportDesc>
+            </objectDesc>
+            <sealDesc>
+              <seal type="wax">
+                <p>Red wax seal, recto, lower left; impression not legible</p>
+              </seal>
+            </sealDesc>
+          </physDesc>
+          <history>
+            <origin>
+              <origPlace><placeName ref="#roma">Roma</placeName></origPlace>
+              <origDate when="1801-07-13">13 July 1801</origDate>
+            </origin>
+          </history>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Transcription based on a machine draft, checked and corrected manually.</p>
+        <p>Original spelling preserved; abbreviations expanded with choice/abbr/expan only where the expansion is certain. Abbreviated months inside dates are not expanded: the normalized date is given in @when.</p>
+        <p>Text written by hand into the printed form is enclosed in seg type="ms". Signatures, visas and notes are handwritten throughout and are not marked.</p>
+        <p>Each visa is a div type="visa", numbered in the order of the transcription, with its own xml:lang. Line numbers (lb/@n) run continuously across recto and verso.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="it">Italian</language>
+      </langUsage>
+      <calendarDesc>
+        <calendar xml:id="gregorian"><p>Gregorian calendar</p></calendar>
+      </calendarDesc>
+    </profileDesc>
+  </teiHeader>
+
+  <standOff>
+    <listPerson>
+      <person xml:id="giorgio_mocenigo">
+        <persName>
+          <roleName type="nobility">Conte</roleName>
+          <forename>Giorgio</forename>
+          <surname>Mocenigo</surname>
+        </persName>
+        <state type="rank" when="1801">
+          <label xml:lang="it">Consigliere di Stato</label>
+          <label xml:lang="ru">статский советник</label>
+        </state>
+        <idno type="local">pers_0043</idno>
+        <note>Travels from Rome to St Petersburg via Venice and Vienna with one servant (July–August 1801), together with Giovanni Battista Orsucci (cf. PF_28_04).</note>
+      </person>
+      <person xml:id="ghislieri">
+        <persName>
+          <forename>Filippo</forename>
+          <surname>Ghislieri</surname>
+        </persName>
+        <occupation when="1801">Inviato interino di S. M. presso la Santa Sede</occupation>
+        <idno type="local">pers_0044</idno>
+        <note>Signs "Fil.o Mas Ghisilieri"; "Mas" possibly an abbreviation of Marchese.</note>
+      </person>
+      <person xml:id="brunati">
+        <persName>
+          <surname>Brunati</surname>
+        </persName>
+        <idno type="local">pers_0045</idno>
+        <note>Countersigns "Fr. Brunati" under GRATIS; forename (Francesco?) not confirmed.</note>
+      </person>
+      <person xml:id="francis_ii">
+        <persName xml:lang="en">Francis II, Holy Roman Emperor</persName>
+        <birth when="1768-02-12"/>
+        <death when="1835-03-02"/>
+        <idno type="local">pers_0042</idno>
+        <idno type="wikidata">Q130834</idno>
+      </person>
+      <person xml:id="alexander_i">
+        <persName xml:lang="en">Alexander I, Emperor of all the Russias</persName>
+        <birth when="1777-12-23"/>
+        <death when="1825-12-01"/>
+        <idno type="local">pers_0041</idno>
+        <idno type="wikidata">Q15193</idno>
+      </person>
+      <person xml:id="lavangoni">
+        <persName>
+          <surname>Lavangoni</surname>
+        </persName>
+        <occupation when="1801">delegato di Polizia, Padova</occupation>
+        <idno type="local">pers_0051</idno>
+        <note>Signs the police visas of Padua of 5 August 1801 on PF_28_03 and PF_28_04.</note>
+      </person>
+    </listPerson>
+
+    <listPlace>
+      <place xml:id="roma" type="settlement">
+        <location><geo>41.89193 12.51133</geo></location>
+        <placeName xml:lang="it">Roma</placeName>
+        <placeName xml:lang="en">Rome</placeName>
+        <idno type="geonames">3169070</idno>
+      </place>
+      <place xml:id="pietroburgo" type="settlement">
+        <location><geo>59.93863 30.31413</geo></location>
+        <placeName xml:lang="it">Pietroburgo</placeName>
+        <placeName xml:lang="en">Saint Petersburg</placeName>
+        <idno type="geonames">498817</idno>
+      </place>
+      <place xml:id="venezia" type="settlement">
+        <location><geo>45.43713 12.33265</geo></location>
+        <placeName xml:lang="it">Venezia</placeName>
+        <placeName xml:lang="en">Venice</placeName>
+        <idno type="geonames">3164603</idno>
+      </place>
+      <place xml:id="vienna" type="settlement">
+        <location><geo>48.20849 16.37208</geo></location>
+        <placeName xml:lang="it">Vienna</placeName>
+        <placeName xml:lang="en">Vienna</placeName>
+        <idno type="geonames">2761369</idno>
+      </place>
+      <place xml:id="padova" type="settlement">
+        <location><geo>45.40797 11.88586</geo></location>
+        <placeName xml:lang="it">Padova</placeName>
+        <placeName xml:lang="en">Padua</placeName>
+        <idno type="geonames">3171728</idno>
+      </place>
+    </listPlace>
+  </standOff>
+
+  <text xml:lang="it">
+    <body>
+      <div type="passport">
+        <pb n="1r"/>
+        <figure type="arms">
+          <figDesc>engraved Austrian double-headed eagle</figDesc>
+        </figure>
+        <head>
+          <lb n="1"/>IN NOME DI <rs type="person" ref="#francis_ii">SUA MAESTA'
+          <lb n="2"/>IMPERIALE, E REALE
+          <lb n="3"/>APOSTOLICA</rs>.
+        </head>
+        <p>
+          <lb n="4"/>Si ordina a tutte le Autorità sì Civili, che Militari dipendenti dalla prefata
+          <lb n="5"/>MAESTA' SUA, e si chiede a tutte le Autorità sì Civili, che Militari di-<lb n="6" break="no"/>pendenti da altra Potenza di lasciar passare liberamente senza alcuna mole-<lb n="7" break="no"/>stia, o impedimento, ma anzi di prestare in qualunque occorrenza ogni mag-<lb n="8" break="no"/>giore assistenza, e favore a <seg type="ms"><choice><abbr>S. E.</abbr><expan>Sua Eccellenza</expan></choice> il <choice><abbr>Sig.r</abbr><expan>Signor</expan></choice> Conte <persName ref="#giorgio_mocenigo">Giorgio <hi rend="underline">Mocenigo</hi></persName> Consigliere di
+          <lb n="9"/>Stato di <rs type="person" ref="#alexander_i">Sua Maestà Imperiale di tutte le Russie</rs></seg>
+          <lb n="10"/>che parte da questa Città per <seg type="ms"><placeName ref="#pietroburgo">Pietroburgo</placeName> passando per <placeName ref="#venezia">Venezia</placeName> e <placeName ref="#vienna">Vienna</placeName> con
+          <lb n="11"/>una persona di servizio</seg>
+          <lb n="12"/>e a cui si rilascia a tale effetto il presente Passaporto.
+        </p>
+        <closer>
+          <dateline>
+            <lb n="13"/>Dato in <placeName ref="#roma">Roma</placeName> dall'<choice><abbr>I. R.</abbr><expan>Imperiale Regio</expan></choice> Palazzo li <date calendar="#gregorian" when="1801-07-13"><seg type="ms">13</seg> di <seg type="ms">Iuglio</seg> <seg type="ms">1801</seg></date>.
+          </dateline>
+          <signed>
+            <lb n="14"/><persName ref="#ghislieri"><choice><abbr>Fil.o</abbr><expan>Filippo</expan></choice> Mas Ghisilieri</persName>
+            <lb n="15"/>Inviato interino di <choice><abbr>S. M.</abbr><expan>Sua Maestà</expan></choice>
+            <lb n="16"/><choice><abbr>pr.o</abbr><expan>presso</expan></choice> la <choice><abbr>S.a</abbr><expan>Santa</expan></choice> Sede
+          </signed>
+          <lb n="17"/>Vaglia pel <seg type="ms">suo Viaggio</seg>
+          <lb n="18"/>GRATIS
+          <signed>
+            <lb n="19"/><persName ref="#brunati">Fr. Brunati</persName>
+          </signed>
+        </closer>
+        <figure type="seal">
+          <figDesc>red wax seal</figDesc>
+        </figure>
+      </div>
+
+      <pb n="1v"/>
+
+      <note type="archival" place="margin"><lb n="20"/>2112</note>
+
+      <div type="note">
+        <ab>
+          <lb n="21"/><date calendar="#gregorian" when="1801-08-06">6. Ag.to 1801</date>
+          <lb n="22"/>Porto Ancoretta <choice><abbr>No.</abbr><expan>Numero</expan></choice> 3.
+        </ab>
+      </div>
+
+      <div type="visa" n="1" xml:lang="it">
+        <p>
+          <lb n="23"/>Adì <date calendar="#gregorian" when="1801-08-05">5. Agosto 1801</date> <placeName ref="#padova">Padova</placeName>.
+          <lb n="24"/>Visto dalla <orgName>Polizia</orgName>, e rimesso
+          <lb n="25"/>per <placeName ref="#venezia">Venezia</placeName>.
+        </p>
+        <signed>
+          <lb n="26"/><persName ref="#lavangoni">Lavangoni</persName> g. delegato
+        </signed>
+      </div>
+    </body>
+  </text>
+</TEI>
