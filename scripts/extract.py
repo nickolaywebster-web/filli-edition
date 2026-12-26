@@ -101,7 +101,7 @@ def read_places(tree, places):
             try:
                 coords = [float(x) for x in geo.replace(",", " ").split()[:2]]
             except ValueError:
-                print(f"  ! {pid}: не читаются координаты '{geo}'")
+                print(f"  ! {pid}: cannot read coordinates '{geo}'")
         places[pid] = {
             "name": pick_lang(pl.findall("tei:placeName", NS)) or pid,
             "names": {n.get(XML_LANG) or "": text(n) for n in pl.iterfind("tei:placeName", NS)},
@@ -212,7 +212,7 @@ def main():
 
     files = sorted(TEI_DIR.glob("*.xml"))
     if not files:
-        print(f"В {TEI_DIR} нет XML-файлов.")
+        print(f"No XML files in {TEI_DIR}.")
         return
 
     trees = {}
@@ -220,7 +220,7 @@ def main():
         try:
             trees[f.stem] = etree.parse(str(f))
         except etree.XMLSyntaxError as e:
-            print(f"  ! {f.name}: ошибка XML — {e}")
+            print(f"  ! {f.name}: XML error — {e}")
 
     for doc_id, t in trees.items():
         read_persons(t, persons)
@@ -293,15 +293,15 @@ def main():
     print(f"Relations (listRelation): {len(relations)}, edges: {len(edges)}")
     no_geo = [k for k, v in places.items() if not v["coords"] and v["type"] != "state"]
     if no_geo:
-        print(f"  ! no coordinates: {', '.join(no_geo)}")
+        print(f"  ! places without coordinates: {', '.join(no_geo)}")
     no_date = [d["id"] for d in docs if not d["date"]]
     if no_date:
-        print(f"  ! no date: {', '.join(no_date)}")
+        print(f"  ! documents without date: {', '.join(no_date)}")
     unused = [k for k, v in persons.items() if not v["docs"]]
     if unused:
-        print(f"  ! unused people in standOff: {', '.join(unused)}")
+        print(f"  ! persons in standOff not mentioned in any text: {', '.join(unused)}")
     for where, ids in unknown.items():
-        print(f"  ! {where}: ref not in standOff: {', '.join(sorted(ids))}")
+        print(f"  ! {where}: ref without standOff entry: {', '.join(sorted(ids))}")
     print(f"Ready → {OUT_DIR}")
 
 
