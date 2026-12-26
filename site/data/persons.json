@@ -1,0 +1,685 @@
+{
+ "paolo_filli": {
+  "name": "Paolo Filli",
+  "forename": "Paolo",
+  "surname": "Filli",
+  "occupation": [
+   "Console Generale di Russia a Venezia"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [
+   {
+    "when": "1801",
+    "label": {
+     "it": "Consigliere del Collegio",
+     "ru": "коллежский советник"
+    }
+   }
+  ],
+  "idno": {
+   "local": "pers_0001"
+  },
+  "docs": [
+   "PF_28_01",
+   "PF_28_02"
+  ],
+  "roles": []
+ },
+ "alessandro_zaffiropulo": {
+  "name": "Alessandro Zaffiropulo",
+  "forename": "Alessandro",
+  "surname": "Zaffiropulo",
+  "occupation": [
+   "capitanio"
+  ],
+  "nationality": [
+   "russia"
+  ],
+  "origin": [
+   "cefalonia"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0028"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "capitanio",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "andrea_vuccovich": {
+  "name": "Andrea Vuccovich",
+  "forename": "Andrea",
+  "surname": "Vuccovich",
+  "occupation": [
+   "pratico"
+  ],
+  "nationality": [],
+  "origin": [
+   "bocche_cattaro"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0029"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "pratico",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "mattio_zizovich": {
+  "name": "Mattio Zizovich",
+  "forename": "Mattio",
+  "surname": "Zizovich",
+  "occupation": [
+   "guardiano"
+  ],
+  "nationality": [],
+  "origin": [
+   "bocche_cattaro"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0030"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "guardiano",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "zuanne_giuseppe": {
+  "name": "Zuanne Giuseppe",
+  "forename": "Zuanne",
+  "surname": "Giuseppe",
+  "occupation": [
+   "dispensiere"
+  ],
+  "nationality": [],
+  "origin": [
+   "venezia"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0031"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "dispensiere",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "nicola_vuscovich": {
+  "name": "Nicola Vuscovich",
+  "forename": "Nicola",
+  "surname": "Vuscovich",
+  "occupation": [
+   "timoniere"
+  ],
+  "nationality": [
+   "russia"
+  ],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0032"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "timoniere",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "mattio_kamissicco": {
+  "name": "Mattio Kamissicco",
+  "forename": "Mattio",
+  "surname": "Kamissicco",
+  "occupation": [
+   "timoniere"
+  ],
+  "nationality": [],
+  "origin": [
+   "crimea"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0033"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "timoniere",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "giovanni_zaffiri": {
+  "name": "Giovanni Zaffiri",
+  "forename": "Giovanni",
+  "surname": "Zaffiri",
+  "occupation": [
+   "timoniere"
+  ],
+  "nationality": [],
+  "origin": [
+   "cefalonia"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0034"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "timoniere",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "demetrio_triandafilo": {
+  "name": "Demetrio di Triandafilo",
+  "forename": "Demetrio",
+  "surname": null,
+  "occupation": [
+   "timoniere"
+  ],
+  "nationality": [],
+  "origin": [
+   "santa_maura"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0035"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "timoniere",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "antonio_calavria": {
+  "name": "Antonio Calavria",
+  "forename": "Antonio",
+  "surname": "Calavria",
+  "occupation": [
+   "marinaro"
+  ],
+  "nationality": [],
+  "origin": [
+   "cefalonia"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0036"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "marinaro",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "pietro_garizza": {
+  "name": "Pietro Garizza",
+  "forename": "Pietro",
+  "surname": "Garizza",
+  "occupation": [
+   "marinaro"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0037"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "marinaro",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "giuseppe_albertis": {
+  "name": "Giuseppe Albertis",
+  "forename": "Giuseppe",
+  "surname": "Albertis",
+  "occupation": [
+   "marinaro"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0038"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "marinaro",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "luigi_baldo": {
+  "name": "Luigi Baldo",
+  "forename": "Luigi",
+  "surname": "Baldo",
+  "occupation": [
+   "mozzo"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0039"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "roles": [
+   {
+    "doc": "PF_28_01",
+    "role": "mozzo",
+    "ship": "il_corriere_veloce",
+    "date": "1801-09-14"
+   }
+  ]
+ },
+ "etienne_rodostamo": {
+  "name": "Etienne Rodostamo",
+  "forename": "Etienne",
+  "surname": "Rodostamo",
+  "occupation": [],
+  "nationality": [],
+  "origin": [
+   "corfu"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0040"
+  },
+  "docs": [
+   "PF_28_02"
+  ],
+  "roles": []
+ },
+ "alexander_i": {
+  "name": "Alexander I, Emperor of all the Russias",
+  "forename": null,
+  "surname": null,
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0041",
+   "wikidata": "Q15193"
+  },
+  "docs": [
+   "PF_28_02",
+   "PF_28_03"
+  ],
+  "roles": []
+ },
+ "antottoi": {
+  "name": "Antottoi",
+  "forename": null,
+  "surname": "Antottoi",
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0052"
+  },
+  "docs": [
+   "PF_28_02"
+  ],
+  "roles": []
+ },
+ "santolini": {
+  "name": "Santolini",
+  "forename": null,
+  "surname": "Santolini",
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0053"
+  },
+  "docs": [
+   "PF_28_02"
+  ],
+  "roles": []
+ },
+ "fischer": {
+  "name": "Fischer",
+  "forename": null,
+  "surname": "Fischer",
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0054"
+  },
+  "docs": [
+   "PF_28_02"
+  ],
+  "roles": []
+ },
+ "giorgio_mocenigo": {
+  "name": "Conte Giorgio Mocenigo",
+  "forename": "Giorgio",
+  "surname": "Mocenigo",
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [
+   {
+    "when": "1801",
+    "label": {
+     "it": "Consigliere di Stato",
+     "ru": "статский советник"
+    }
+   }
+  ],
+  "idno": {
+   "local": "pers_0043"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "roles": []
+ },
+ "ghislieri": {
+  "name": "Filippo Ghislieri",
+  "forename": "Filippo",
+  "surname": "Ghislieri",
+  "occupation": [
+   "Inviato interino di S. M. presso la Santa Sede"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0044"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "roles": []
+ },
+ "brunati": {
+  "name": "Brunati",
+  "forename": null,
+  "surname": "Brunati",
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0045"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "roles": []
+ },
+ "francis_ii": {
+  "name": "Francis II, Holy Roman Emperor",
+  "forename": null,
+  "surname": null,
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0042",
+   "wikidata": "Q130834"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "roles": []
+ },
+ "lavangoni": {
+  "name": "Lavangoni",
+  "forename": null,
+  "surname": "Lavangoni",
+  "occupation": [
+   "delegato di Polizia, Padova"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0051"
+  },
+  "docs": [
+   "PF_28_03",
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "blasco_orozco": {
+  "name": "Nicolás Blasco de Orozco",
+  "forename": "Nicolás",
+  "surname": "Blasco de Orozco",
+  "occupation": [
+   "Enviado Extraordinario y Ministro Plenipotenciario a los Estados Unidos de la América Septentrional, con comisión en la corte de Parma"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0047"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "orsucci": {
+  "name": "Giovanni Battista Orsucci",
+  "forename": "Giovanni Battista",
+  "surname": "Orsucci",
+  "occupation": [],
+  "nationality": [],
+  "origin": [
+   "lucca"
+  ],
+  "rank": [],
+  "idno": {
+   "local": "pers_0048"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "bottrigari": {
+  "name": "L. Bottrigari",
+  "forename": "L.",
+  "surname": "Bottrigari",
+  "occupation": [
+   "police official, Bologna"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0046"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "fernando_borbon": {
+  "name": "Fernando de Borbón, Infante",
+  "forename": null,
+  "surname": null,
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0055"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "sisperti": {
+  "name": "Joaquin Sisperti",
+  "forename": "Joaquin",
+  "surname": "Sisperti",
+  "occupation": [
+   "secretary of the Spanish legation"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0056"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "chaudron_rousseau": {
+  "name": "Chaudron-Rousseau",
+  "forename": null,
+  "surname": "Chaudron-Rousseau",
+  "occupation": [
+   "État-major général de la 2e division, Ferrara"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0057"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "delilo": {
+  "name": "Delilo",
+  "forename": null,
+  "surname": "Delilo",
+  "occupation": [],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0058"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "avanzi": {
+  "name": "Avanzi",
+  "forename": null,
+  "surname": "Avanzi",
+  "occupation": [
+   "delegato, Sezione di Polizia, Rovigo"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0059"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ },
+ "milacara": {
+  "name": "Milacara",
+  "forename": null,
+  "surname": "Milacara",
+  "occupation": [
+   "Lieutenant, Austrian post at Boara"
+  ],
+  "nationality": [],
+  "origin": [],
+  "rank": [],
+  "idno": {
+   "local": "pers_0060"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "roles": []
+ }
+}

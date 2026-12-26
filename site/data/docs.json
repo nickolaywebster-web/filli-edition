@@ -1,0 +1,191 @@
+[
+ {
+  "id": "PF_28_03",
+  "title": "Passaporto austriaco per il conte Giorgio Mocenigo, Roma 13 luglio 1801",
+  "shelfmark": "b. 28, doc. 3",
+  "type": "passport",
+  "date": "1801-07-13",
+  "date_julian": null,
+  "place": "roma",
+  "ships": [],
+  "route": [],
+  "crew": [],
+  "persons": [
+   "francis_ii",
+   "giorgio_mocenigo",
+   "alexander_i",
+   "ghislieri",
+   "brunati",
+   "lavangoni"
+  ],
+  "places": [
+   "pietroburgo",
+   "venezia",
+   "vienna",
+   "roma",
+   "padova"
+  ],
+  "orgs": []
+ },
+ {
+  "id": "PF_28_04",
+  "title": "Pasaporte español para el marqués Juan Bautista Orsucci, Parma 28 de julio de 1801",
+  "shelfmark": "b. 28, doc. 4",
+  "type": "passport",
+  "date": "1801-07-28",
+  "date_julian": null,
+  "place": "parma",
+  "ships": [],
+  "route": [],
+  "crew": [],
+  "persons": [
+   "blasco_orozco",
+   "fernando_borbon",
+   "orsucci",
+   "sisperti",
+   "bottrigari",
+   "chaudron_rousseau",
+   "delilo",
+   "avanzi",
+   "milacara",
+   "lavangoni"
+  ],
+  "places": [
+   "bizcaya",
+   "united_states",
+   "parma",
+   "lucca",
+   "venezia",
+   "bologna",
+   "ferrara",
+   "rovigo",
+   "polesine",
+   "padova",
+   "boara"
+  ],
+  "orgs": []
+ },
+ {
+  "id": "PF_28_01",
+  "title": "Ruolo dell'equipaggio del brigantino Il Corriere Veloce, Venezia 2/14 settembre 1801",
+  "shelfmark": "b. 28, doc. 1",
+  "type": "crew_list",
+  "date": "1801-09-14",
+  "date_julian": "1801-09-02",
+  "place": "venezia",
+  "ships": [
+   {
+    "id": "il_corriere_veloce",
+    "name": "Il Corriere Veloce"
+   }
+  ],
+  "route": [
+   "livorno",
+   "messina",
+   "trieste"
+  ],
+  "crew": [
+   {
+    "person": "alessandro_zaffiropulo",
+    "role": "capitanio"
+   },
+   {
+    "person": "andrea_vuccovich",
+    "role": "pratico"
+   },
+   {
+    "person": "mattio_zizovich",
+    "role": "guardiano"
+   },
+   {
+    "person": "zuanne_giuseppe",
+    "role": "dispensiere"
+   },
+   {
+    "person": "nicola_vuscovich",
+    "role": "timoniere"
+   },
+   {
+    "person": "mattio_kamissicco",
+    "role": "timoniere"
+   },
+   {
+    "person": "giovanni_zaffiri",
+    "role": "timoniere"
+   },
+   {
+    "person": "demetrio_triandafilo",
+    "role": "timoniere"
+   },
+   {
+    "person": "antonio_calavria",
+    "role": "marinaro"
+   },
+   {
+    "person": "pietro_garizza",
+    "role": "marinaro"
+   },
+   {
+    "person": "giuseppe_albertis",
+    "role": "marinaro"
+   },
+   {
+    "person": "luigi_baldo",
+    "role": "mozzo"
+   }
+  ],
+  "persons": [
+   "alessandro_zaffiropulo",
+   "andrea_vuccovich",
+   "mattio_zizovich",
+   "zuanne_giuseppe",
+   "nicola_vuscovich",
+   "mattio_kamissicco",
+   "giovanni_zaffiri",
+   "demetrio_triandafilo",
+   "antonio_calavria",
+   "pietro_garizza",
+   "giuseppe_albertis",
+   "luigi_baldo",
+   "paolo_filli"
+  ],
+  "places": [
+   "livorno",
+   "messina",
+   "trieste",
+   "cefalonia",
+   "bocche_cattaro",
+   "venezia",
+   "crimea",
+   "santa_maura"
+  ],
+  "orgs": []
+ },
+ {
+  "id": "PF_28_02",
+  "title": "Passeport pour Etienne Rodostamo, Venise 27 août / 8 septembre 1802",
+  "shelfmark": "b. 28, doc. 2",
+  "type": "passport",
+  "date": "1802-09-08",
+  "date_julian": "1802-08-27",
+  "place": "venezia",
+  "ships": [],
+  "route": [],
+  "crew": [],
+  "persons": [
+   "paolo_filli",
+   "alexander_i",
+   "etienne_rodostamo",
+   "antottoi",
+   "santolini",
+   "fischer"
+  ],
+  "places": [
+   "venezia",
+   "corfu",
+   "trieste",
+   "nogaredo"
+  ],
+  "orgs": []
+ }
+]

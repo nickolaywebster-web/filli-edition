@@ -1,0 +1,767 @@
+[
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "andrea_vuccovich",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "antonio_calavria",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "demetrio_triandafilo",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "giovanni_zaffiri",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "giuseppe_albertis",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "luigi_baldo",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "alessandro_zaffiropulo",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "antonio_calavria",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "demetrio_triandafilo",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "giovanni_zaffiri",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "giuseppe_albertis",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "luigi_baldo",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "andrea_vuccovich",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "demetrio_triandafilo",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "giovanni_zaffiri",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "giuseppe_albertis",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "luigi_baldo",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "antonio_calavria",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "giovanni_zaffiri",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "giuseppe_albertis",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "luigi_baldo",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "demetrio_triandafilo",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "giuseppe_albertis",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "luigi_baldo",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "giovanni_zaffiri",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "luigi_baldo",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "giuseppe_albertis",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "luigi_baldo",
+  "to": "mattio_kamissicco",
+  "value": 1
+ },
+ {
+  "from": "luigi_baldo",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "luigi_baldo",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "luigi_baldo",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "luigi_baldo",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "luigi_baldo",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "mattio_kamissicco",
+  "to": "mattio_zizovich",
+  "value": 1
+ },
+ {
+  "from": "mattio_kamissicco",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "mattio_kamissicco",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "mattio_kamissicco",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "mattio_kamissicco",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "mattio_zizovich",
+  "to": "nicola_vuscovich",
+  "value": 1
+ },
+ {
+  "from": "mattio_zizovich",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "mattio_zizovich",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "mattio_zizovich",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "nicola_vuscovich",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "nicola_vuscovich",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "nicola_vuscovich",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "paolo_filli",
+  "to": "pietro_garizza",
+  "value": 1
+ },
+ {
+  "from": "paolo_filli",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "pietro_garizza",
+  "to": "zuanne_giuseppe",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "antottoi",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "etienne_rodostamo",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "fischer",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "santolini",
+  "value": 1
+ },
+ {
+  "from": "antottoi",
+  "to": "etienne_rodostamo",
+  "value": 1
+ },
+ {
+  "from": "antottoi",
+  "to": "fischer",
+  "value": 1
+ },
+ {
+  "from": "antottoi",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "antottoi",
+  "to": "santolini",
+  "value": 1
+ },
+ {
+  "from": "etienne_rodostamo",
+  "to": "fischer",
+  "value": 1
+ },
+ {
+  "from": "etienne_rodostamo",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "etienne_rodostamo",
+  "to": "santolini",
+  "value": 1
+ },
+ {
+  "from": "fischer",
+  "to": "paolo_filli",
+  "value": 1
+ },
+ {
+  "from": "fischer",
+  "to": "santolini",
+  "value": 1
+ },
+ {
+  "from": "paolo_filli",
+  "to": "santolini",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "brunati",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "francis_ii",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "ghislieri",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "giorgio_mocenigo",
+  "value": 1
+ },
+ {
+  "from": "alexander_i",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "brunati",
+  "to": "francis_ii",
+  "value": 1
+ },
+ {
+  "from": "brunati",
+  "to": "ghislieri",
+  "value": 1
+ },
+ {
+  "from": "brunati",
+  "to": "giorgio_mocenigo",
+  "value": 1
+ },
+ {
+  "from": "brunati",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "francis_ii",
+  "to": "ghislieri",
+  "value": 1
+ },
+ {
+  "from": "francis_ii",
+  "to": "giorgio_mocenigo",
+  "value": 1
+ },
+ {
+  "from": "francis_ii",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "ghislieri",
+  "to": "giorgio_mocenigo",
+  "value": 1
+ },
+ {
+  "from": "ghislieri",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "giorgio_mocenigo",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "blasco_orozco",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "bottrigari",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "chaudron_rousseau",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "delilo",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "fernando_borbon",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "avanzi",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "bottrigari",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "chaudron_rousseau",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "delilo",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "fernando_borbon",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "blasco_orozco",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "chaudron_rousseau",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "delilo",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "fernando_borbon",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "bottrigari",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "chaudron_rousseau",
+  "to": "delilo",
+  "value": 1
+ },
+ {
+  "from": "chaudron_rousseau",
+  "to": "fernando_borbon",
+  "value": 1
+ },
+ {
+  "from": "chaudron_rousseau",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "chaudron_rousseau",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "chaudron_rousseau",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "chaudron_rousseau",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "delilo",
+  "to": "fernando_borbon",
+  "value": 1
+ },
+ {
+  "from": "delilo",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "delilo",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "delilo",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "delilo",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "fernando_borbon",
+  "to": "lavangoni",
+  "value": 1
+ },
+ {
+  "from": "fernando_borbon",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "fernando_borbon",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "fernando_borbon",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "lavangoni",
+  "to": "milacara",
+  "value": 1
+ },
+ {
+  "from": "lavangoni",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "lavangoni",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "milacara",
+  "to": "orsucci",
+  "value": 1
+ },
+ {
+  "from": "milacara",
+  "to": "sisperti",
+  "value": 1
+ },
+ {
+  "from": "orsucci",
+  "to": "sisperti",
+  "value": 1
+ }
+]

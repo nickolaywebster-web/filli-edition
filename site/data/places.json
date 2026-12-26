@@ -1,0 +1,496 @@
+{
+ "russia": {
+  "name": "Russian Empire",
+  "names": {
+   "en": "Russian Empire"
+  },
+  "type": "state",
+  "coords": null,
+  "idno": {},
+  "docs": [],
+  "origin_of": [],
+  "nationality_of": [
+   "alessandro_zaffiropulo",
+   "nicola_vuscovich"
+  ]
+ },
+ "venezia": {
+  "name": "Venice",
+  "names": {
+   "it": "Venezia",
+   "en": "Venice"
+  },
+  "type": "settlement",
+  "coords": [
+   45.43713,
+   12.33265
+  ],
+  "idno": {
+   "geonames": "3164603"
+  },
+  "docs": [
+   "PF_28_01",
+   "PF_28_02",
+   "PF_28_03",
+   "PF_28_04"
+  ],
+  "origin_of": [
+   "zuanne_giuseppe"
+  ],
+  "nationality_of": []
+ },
+ "livorno": {
+  "name": "Leghorn",
+  "names": {
+   "it": "Livorno",
+   "en": "Leghorn"
+  },
+  "type": "settlement",
+  "coords": [
+   43.54427,
+   10.32615
+  ],
+  "idno": {
+   "geonames": "3174659"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "messina": {
+  "name": "Messina",
+  "names": {
+   "it": "Messina",
+   "en": "Messina"
+  },
+  "type": "settlement",
+  "coords": [
+   38.19394,
+   15.55256
+  ],
+  "idno": {
+   "geonames": "2524170"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "trieste": {
+  "name": "Trieste",
+  "names": {
+   "it": "Trieste",
+   "en": "Trieste"
+  },
+  "type": "settlement",
+  "coords": [
+   45.64953,
+   13.77678
+  ],
+  "idno": {
+   "geonames": "3165185"
+  },
+  "docs": [
+   "PF_28_01",
+   "PF_28_02"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "cefalonia": {
+  "name": "Cephalonia",
+  "names": {
+   "it": "Cefalonia",
+   "en": "Cephalonia"
+  },
+  "type": "island",
+  "coords": [
+   38.25,
+   20.58333
+  ],
+  "idno": {
+   "geonames": "260311"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "origin_of": [
+   "alessandro_zaffiropulo",
+   "giovanni_zaffiri",
+   "antonio_calavria"
+  ],
+  "nationality_of": []
+ },
+ "santa_maura": {
+  "name": "Lefkada",
+  "names": {
+   "it": "Santa Maura",
+   "en": "Lefkada"
+  },
+  "type": "island",
+  "coords": [
+   38.71667,
+   20.63333
+  ],
+  "idno": {
+   "geonames": "258437"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "origin_of": [
+   "demetrio_triandafilo"
+  ],
+  "nationality_of": []
+ },
+ "bocche_cattaro": {
+  "name": "Bay of Kotor",
+  "names": {
+   "it": "Bocche di Cattaro",
+   "en": "Bay of Kotor"
+  },
+  "type": "region",
+  "coords": [
+   42.40583,
+   18.53887
+  ],
+  "idno": {
+   "geonames": "3197535"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "origin_of": [
+   "andrea_vuccovich",
+   "mattio_zizovich"
+  ],
+  "nationality_of": []
+ },
+ "crimea": {
+  "name": "Crimea",
+  "names": {
+   "it": "Crimea",
+   "en": "Crimea"
+  },
+  "type": "region",
+  "coords": [
+   45.0,
+   34.0
+  ],
+  "idno": {
+   "geonames": "703884"
+  },
+  "docs": [
+   "PF_28_01"
+  ],
+  "origin_of": [
+   "mattio_kamissicco"
+  ],
+  "nationality_of": []
+ },
+ "corfu": {
+  "name": "Corfu",
+  "names": {
+   "it": "Corfù",
+   "en": "Corfu"
+  },
+  "type": "island",
+  "coords": [
+   39.59828,
+   19.85231
+  ],
+  "idno": {
+   "geonames": "2463678"
+  },
+  "docs": [
+   "PF_28_02"
+  ],
+  "origin_of": [
+   "etienne_rodostamo"
+  ],
+  "nationality_of": []
+ },
+ "nogaredo": {
+  "name": "Nogaredo",
+  "names": {
+   "it": "Nogaredo al Torre"
+  },
+  "type": "settlement",
+  "coords": [
+   45.91389,
+   13.37778
+  ],
+  "idno": {
+   "geonames": "3217442"
+  },
+  "docs": [
+   "PF_28_02"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "roma": {
+  "name": "Rome",
+  "names": {
+   "it": "Roma",
+   "en": "Rome"
+  },
+  "type": "settlement",
+  "coords": [
+   41.89193,
+   12.51133
+  ],
+  "idno": {
+   "geonames": "3169070"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "pietroburgo": {
+  "name": "Saint Petersburg",
+  "names": {
+   "it": "Pietroburgo",
+   "en": "Saint Petersburg"
+  },
+  "type": "settlement",
+  "coords": [
+   59.93863,
+   30.31413
+  ],
+  "idno": {
+   "geonames": "498817"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "vienna": {
+  "name": "Vienna",
+  "names": {
+   "it": "Vienna",
+   "en": "Vienna"
+  },
+  "type": "settlement",
+  "coords": [
+   48.20849,
+   16.37208
+  ],
+  "idno": {
+   "geonames": "2761369"
+  },
+  "docs": [
+   "PF_28_03"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "padova": {
+  "name": "Padua",
+  "names": {
+   "it": "Padova",
+   "en": "Padua"
+  },
+  "type": "settlement",
+  "coords": [
+   45.40797,
+   11.88586
+  ],
+  "idno": {
+   "geonames": "3171728"
+  },
+  "docs": [
+   "PF_28_03",
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "parma": {
+  "name": "Parma",
+  "names": {
+   "it": "Parma",
+   "en": "Parma"
+  },
+  "type": "settlement",
+  "coords": [
+   44.79935,
+   10.32618
+  ],
+  "idno": {
+   "geonames": "3171457"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "lucca": {
+  "name": "Lucca",
+  "names": {
+   "it": "Lucca",
+   "en": "Lucca"
+  },
+  "type": "settlement",
+  "coords": [
+   43.84369,
+   10.50447
+  ],
+  "idno": {
+   "geonames": "3174530"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [
+   "orsucci"
+  ],
+  "nationality_of": []
+ },
+ "bizcaya": {
+  "name": "Biscay",
+  "names": {
+   "es": "Vizcaya",
+   "en": "Biscay"
+  },
+  "type": "region",
+  "coords": [
+   43.25,
+   -2.91667
+  ],
+  "idno": {
+   "geonames": "3104469"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "united_states": {
+  "name": "United States of America",
+  "names": {
+   "en": "United States of America"
+  },
+  "type": "state",
+  "coords": [
+   39.76,
+   -98.5
+  ],
+  "idno": {
+   "geonames": "6252001"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "bologna": {
+  "name": "Bologna",
+  "names": {
+   "it": "Bologna",
+   "en": "Bologna"
+  },
+  "type": "settlement",
+  "coords": [
+   44.49381,
+   11.33875
+  ],
+  "idno": {
+   "geonames": "3181928"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "ferrara": {
+  "name": "Ferrara",
+  "names": {
+   "it": "Ferrara",
+   "en": "Ferrara"
+  },
+  "type": "settlement",
+  "coords": [
+   44.83804,
+   11.62057
+  ],
+  "idno": {
+   "geonames": "3177090"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "rovigo": {
+  "name": "Rovigo",
+  "names": {
+   "it": "Rovigo",
+   "en": "Rovigo"
+  },
+  "type": "settlement",
+  "coords": [
+   45.06982,
+   11.79022
+  ],
+  "idno": {
+   "geonames": "3168843"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "polesine": {
+  "name": "Polesine",
+  "names": {
+   "it": "Polesine",
+   "en": "Polesine"
+  },
+  "type": "region",
+  "coords": [
+   45.0,
+   11.75
+  ],
+  "idno": {
+   "geonames": "3170393"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ },
+ "boara": {
+  "name": "Boara",
+  "names": {
+   "it": "Boara Pisani"
+  },
+  "type": "settlement",
+  "coords": [
+   45.10809,
+   11.78271
+  ],
+  "idno": {
+   "geonames": "6535591"
+  },
+  "docs": [
+   "PF_28_04"
+  ],
+  "origin_of": [],
+  "nationality_of": []
+ }
+}
