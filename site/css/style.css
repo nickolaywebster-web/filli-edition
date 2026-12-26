@@ -1,0 +1,159 @@
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-ext-400-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-ext-700-italic.woff2") format("woff2");
+  unicode-range: U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C0,U+2113,U+2C60-2C7F,U+A720-A7FF;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-400-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-400-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-700-normal.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: "Merriweather";
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/merriweather-latin-700-italic.woff2") format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+
+:root {
+  --bg: #F2E8CF;
+  --ink: #0F4C5C;
+  --muted: #6C534E;
+  --line: #CBBF9F;
+  --accent: #754043;
+  --person: #C3BEF7;
+  --place: #F3DE8A;
+  --ship: #AAFFE5;
+}
+
+body {
+  margin: 0 auto;
+  padding: 0 20px;
+  max-width: 46em;
+  background: var(--bg);
+  color: var(--ink);
+  font: 17px/1.6 "Merriweather", Georgia, serif;
+}
+
+a { color: var(--accent); }
+a:visited { color: var(--accent); }
+
+header {
+  padding: 32px 0 12px;
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 24px;
+}
+header h1 {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: 700;
+}
+header h1 a { color: var(--ink); text-decoration: none; }
+.subtitle {
+  margin: 4px 0 14px;
+  font-style: italic;
+  color: var(--muted);
+}
+nav { font-size: .9em; color: var(--muted); }
+
+h2 {
+  font-size: 1.15em;
+  font-weight: 700;
+  margin: 2em 0 .6em;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--line);
+}
+
+p { margin: 0 0 1em; }
+
+.filter { font-size: .9em; }
+.filter input {
+  font: inherit;
+  padding: 2px 4px;
+  border: 1px solid var(--muted);
+  background: #fff;
+  width: 18em;
+}
+
+table.inventory {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: .9em;
+}
+.inventory th, .inventory td {
+  text-align: left;
+  vertical-align: top;
+  padding: 6px 10px 6px 0;
+  border-bottom: 1px solid var(--line);
+}
+.inventory th {
+  font-weight: 700;
+  border-bottom: 1px solid var(--ink);
+  cursor: pointer;
+}
+.inventory small { color: var(--muted); }
+
+.indexes { padding-left: 1.2em; }
+.indexes span { color: var(--muted); }
+
+.nowrap { white-space: nowrap; }
+
+footer {
+  margin-top: 3em;
+  padding: 12px 0 32px;
+  border-top: 1px solid var(--ink);
+  font-size: .8em;
+  color: var(--muted);
+}
+
+tei-persname { background: var(--person); }
+tei-placename { background: var(--place); }
+tei-name[type="ship"] { background: var(--ship); }
