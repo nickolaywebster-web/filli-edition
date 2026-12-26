@@ -120,9 +120,7 @@ a:hover { color: var(--ink); text-decoration-color: var(--orange); }
 }
 .masthead h1 a { color: var(--apricot); text-decoration: none; }
 .subtitle {
-  margin: 2px 0 0;
-  font-style: italic;
-  font-size: .9rem;
+  font-weight: 400;
   color: #FFFFFF;
 }
 
