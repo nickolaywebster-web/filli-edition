@@ -15,7 +15,7 @@ OUT_DIR = ROOT / "site" / "data"
 NS = {"tei": "http://www.tei-c.org/ns/1.0"}
 XML_ID = "{http://www.w3.org/XML/1998/namespace}id"
 XML_LANG = "{http://www.w3.org/XML/1998/namespace}lang"
-PREFERRED_LANG = "en"
+PREFERRED_LANG = "it"
 
 
 def text(el):
