@@ -46,64 +46,61 @@
       <li><b id="n-years">–</b></li>
     </ul>
   </section>
+
+  <section id="documents">
+    <h2>Documents</h2>
+
+    <form class="filters" onsubmit="return false">
+      <div class="field search">
+        <label for="q">Search</label>
+        <input id="q" type="search" placeholder="Words in the text, title or shelfmark">
       </div>
-      <table class="doc-table">
-        <thead>
-          <tr>
-            <th data-sort="date">Date</th>
-            <th data-sort="title">Title</th>
-            <th data-sort="shelfmark">Shelfmark</th>
-            <th data-sort="type">Type</th>
-            <th class="num" data-sort="n">Persons</th>
-          </tr>
-        </thead>
-        <tbody id="doc-rows">
-          <tr><td colspan="5" class="muted">Loading…</td></tr>
-        </tbody>
-      </table>
-    </section>
+      <div class="field">
+        <label for="f-type">Type</label>
+        <select id="f-type"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="f-from">From</label>
+        <select id="f-from"><option value="">Any</option></select>
+      </div>
+      <div class="field">
+        <label for="f-to">To</label>
+        <select id="f-to"><option value="">Any</option></select>
+      </div>
+      <div class="field">
+        <label for="f-ship">Ship</label>
+        <select id="f-ship"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="f-person">Person</label>
+        <select id="f-person"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <label for="f-place">Place</label>
+        <select id="f-place"><option value="">All</option></select>
+      </div>
+      <div class="field">
+        <button type="button" id="reset">Reset</button>
+      </div>
+    </form>
 
-  </main>
+    <p class="result-count" id="result-count"></p>
 
-  <footer class="site-footer">
-    <div class="wrap">
-      <p>Transcription and encoding: Nick Webster, Ca' Foscari. Source: Archivio di Stato di Venezia, Archivio personale del console Paolo Filli.</p>
-      <p>Texts and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="about.html#cite">How to cite</a> · <a href="https://github.com/">Source on GitHub</a></p>
-    </div>
-  </footer>
-
-  <script>
-    const TYPE_LABELS = { crew_list: "Crew list", letter: "Letter" };
-
-    const fmtDate = d => {
-      if (!d) return "n.d.";
-      const [y, m, day] = d.split("-");
-      if (!m) return y;
-      const month = new Date(Date.UTC(2000, +m - 1, 1)).toLocaleString("en-GB", { month: "short", timeZone: "UTC" });
-      return day ? `${+day} ${month} ${y}` : `${month} ${y}`;
-    };
-
-    const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
-
-    let docs = [];
-    let sortKey = "date", sortDir = 1;
-
-    function render() {
-      const q = document.getElementById("filter").value.trim().toLowerCase();
-      const rows = docs
-        .filter(d => !q || [d.title, d.shelfmark, d.date, d.typeLabel].join(" ").toLowerCase().includes(q))
-        .sort((a, b) => (a[sortKey] ?? "") > (b[sortKey] ?? "") ? sortDir : -sortDir);
-
-      document.getElementById("doc-rows").innerHTML = rows.length
-        ? rows.map(d => `
-            <tr>
-              <td class="nowrap">${fmtDate(d.date)}</td>
-              <td><a href="doc.html?id=${encodeURIComponent(d.id)}">${esc(d.title || d.id)}</a></td>
-              <td class="nowrap">${esc(d.shelfmark)}</td>
-              <td class="nowrap">${esc(d.typeLabel)}</td>
-              <td class="num">${d.n}</td>
-            </tr>`).join("")
-        : `<tr><td colspan="5" class="muted">No documents match your filter.</td></tr>`;
+    <table class="inventory">
+      <thead>
+        <tr>
+          <th data-sort="shelfmark">Shelfmark</th>
+          <th data-sort="date">Date</th>
+          <th data-sort="title">Title</th>
+          <th data-sort="typeLabel">Type</th>
+          <th data-sort="n" class="num">Persons</th>
+        </tr>
+      </thead>
+      <tbody id="doc-rows">
+        <tr><td colspan="5">Loading…</td></tr>
+      </tbody>
+    </table>
+  </section>
 
 </main>
 
@@ -114,36 +111,129 @@
   </div>
 </footer>
 
+<script>
+  const TYPE_LABELS = { crew_list: "Crew list", passport: "Passport", letter: "Letter" };
+  const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const $ = id => document.getElementById(id);
+
+  const fmtDate = d => {
+    if (!d) return "n.d.";
+    const [y, m, day] = d.split("-");
+    if (!m) return y;
+    return (day ? +day + " " : "") + MONTHS[+m - 1] + " " + y;
+  };
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+
+  let docs = [], persons = {}, places = {}, ships = {};
+  let sortKey = "shelfmark", sortDir = 1;
+
+  function fillSelect(id, entries) {
+    const sel = $(id);
+    entries.forEach(([value, label]) => sel.add(new Option(label, value)));
+  }
+
+  function snippet(text, terms) {
+    const n = norm(text);
+    let pos = -1;
+    for (const t of terms) { pos = n.indexOf(t); if (pos >= 0) break; }
+    if (pos < 0) return "";
+    const start = Math.max(0, pos - 60);
+    const end = Math.min(text.length, pos + 120);
+    let out = esc(text.slice(start, end));
+    for (const t of terms) {
+      const re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
+      out = out.replace(re, "<mark>$1</mark>");
     }
+    return (start > 0 ? "… " : "") + out + (end < text.length ? " …" : "");
+  }
 
-    Promise.all(["docs", "persons", "places", "ships"].map(f =>
-      fetch(`data/${f}.json`).then(r => r.ok ? r.json() : (f === "docs" ? [] : {}))
-    )).then(([d, persons, places, ships]) => {
-      docs = d.map(x => ({ ...x, n: x.persons.length, typeLabel: TYPE_LABELS[x.type] || x.type || "" }));
+  function render() {
+    const terms = norm($("q").value).split(/\s+/).filter(Boolean);
+    const type = $("f-type").value, from = $("f-from").value, to = $("f-to").value;
+    const ship = $("f-ship").value, person = $("f-person").value, place = $("f-place").value;
 
-      document.getElementById("n-docs").textContent = docs.length;
-      document.getElementById("n-persons").textContent = Object.keys(persons).length;
-      document.getElementById("n-places").textContent = Object.keys(places).length;
-      document.getElementById("n-ships").textContent = Object.keys(ships).length;
-
-      const years = docs.map(x => x.date?.slice(0, 4)).filter(Boolean).sort();
-      document.getElementById("n-years").textContent =
-        years.length ? (years[0] === years.at(-1) ? years[0] : `${years[0]}–${years.at(-1)}`) : "–";
-
-      render();
-    }).catch(() => {
-      document.getElementById("doc-rows").innerHTML =
-        `<tr><td colspan="5" class="muted">Could not load data. Run scripts/extract.py and serve the site through a local web server.</td></tr>`;
+    const rows = docs.filter(d => {
+      const year = d.date ? d.date.slice(0, 4) : "";
+      if (type && d.type !== type) return false;
+      if (from && (!year || year < from)) return false;
+      if (to && (!year || year > to)) return false;
+      if (ship && !d.ships.some(s => s.id === ship)) return false;
+      if (person && !d.persons.includes(person)) return false;
+      if (place && !d.places.includes(place)) return false;
+      if (terms.length) {
+        const hay = d._hay;
+        if (!terms.every(t => hay.includes(t))) return false;
+      }
+      return true;
+    }).sort((a, b) => {
+      const x = a[sortKey] ?? "", y = b[sortKey] ?? "";
+      return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", {numeric: true})) * sortDir;
     });
 
-    document.getElementById("filter").addEventListener("input", render);
-    document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
-      sortDir = sortKey === th.dataset.sort ? -sortDir : 1;
-      sortKey = th.dataset.sort;
-      document.querySelectorAll("th[data-sort]").forEach(h => h.removeAttribute("aria-sort"));
-      th.setAttribute("aria-sort", sortDir === 1 ? "ascending" : "descending");
-      render();
+    $("result-count").textContent = `Showing ${rows.length} of ${docs.length} documents`;
+
+    $("doc-rows").innerHTML = rows.length ? rows.map(d => {
+      const snip = terms.length ? snippet(d.text || "", terms) : "";
+      return `
+        <tr>
+          <td class="nowrap">${esc(d.shelfmark)}</td>
+          <td class="nowrap">${fmtDate(d.date)}${d.date_julian ? `<small>${fmtDate(d.date_julian)} O.S.</small>` : ""}</td>
+          <td><a href="doc.html?id=${encodeURIComponent(d.id)}">${esc(d.title || d.id)}</a>${snip ? `<small class="snippet">${snip}</small>` : ""}</td>
+          <td class="nowrap">${esc(d.typeLabel)}</td>
+          <td class="num">${d.n}</td>
+        </tr>`;
+    }).join("") : `<tr><td colspan="5">No documents match these filters.</td></tr>`;
+
+    document.querySelectorAll("th[data-sort]").forEach(th =>
+      th.setAttribute("aria-sort", th.dataset.sort === sortKey ? (sortDir === 1 ? "ascending" : "descending") : "none"));
+  }
+
+  Promise.all(["docs", "persons", "places", "ships"].map(f =>
+    fetch(`data/${f}.json`).then(r => r.ok ? r.json() : (f === "docs" ? [] : {}))
+  )).then(([d, p, pl, s]) => {
+    persons = p; places = pl; ships = s;
+    docs = d.map(x => ({
+      ...x,
+      n: x.persons.length,
+      typeLabel: TYPE_LABELS[x.type] || x.type || "",
+      _hay: norm([x.title, x.shelfmark, x.text].join(" "))
     }));
-  </script>
+
+    $("n-docs").textContent = docs.length;
+    $("n-persons").textContent = Object.keys(persons).length;
+    $("n-places").textContent = Object.keys(places).length;
+    $("n-ships").textContent = Object.keys(ships).length;
+
+    const years = [...new Set(docs.map(x => x.date?.slice(0, 4)).filter(Boolean))].sort();
+    $("n-years").textContent = years.length ? (years.length === 1 ? years[0] : `${years[0]}–${years.at(-1)}`) : "–";
+
+    const byName = (a, b) => a[1].localeCompare(b[1]);
+    fillSelect("f-type", [...new Set(docs.map(x => x.type).filter(Boolean))].map(t => [t, TYPE_LABELS[t] || t]).sort(byName));
+    fillSelect("f-from", years.map(y => [y, y]));
+    fillSelect("f-to", years.map(y => [y, y]));
+    fillSelect("f-ship", Object.entries(ships).map(([id, v]) => [id, v.name]).sort(byName));
+    fillSelect("f-person", Object.entries(persons).filter(([, v]) => v.docs.length)
+      .map(([id, v]) => [id, v.surname ? `${v.surname}, ${v.forename || ""}`.trim().replace(/,$/, "") : v.name]).sort(byName));
+    fillSelect("f-place", Object.entries(places).filter(([, v]) => v.docs.length).map(([id, v]) => [id, v.name]).sort(byName));
+
+    render();
+  }).catch(() => {
+    $("doc-rows").innerHTML = `<tr><td colspan="5">The data could not be loaded.</td></tr>`;
+  });
+
+  ["q", "f-type", "f-from", "f-to", "f-ship", "f-person", "f-place"].forEach(id =>
+    $(id).addEventListener("input", render));
+  $("reset").addEventListener("click", () => {
+    document.querySelector(".filters").reset();
+    render();
+  });
+  document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {
+    sortDir = sortKey === th.dataset.sort ? -sortDir : 1;
+    sortKey = th.dataset.sort;
+    render();
+  }));
+</script>
+
 </body>
 </html>
