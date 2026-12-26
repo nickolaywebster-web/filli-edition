@@ -4,6 +4,7 @@ from collections import Counter, defaultdict
 import json
 import re
 import unicodedata
+from copy import deepcopy
 
 from lxml import etree
 
@@ -137,6 +138,22 @@ def read_relations(tree, relations, doc_id):
         })
 
 
+def plain_text(body):
+    b = deepcopy(body)
+    for choice in b.iter("{%s}choice" % NS["tei"]):
+        for keep, drop in (("expan", "abbr"), ("reg", "orig"), ("corr", "sic")):
+            if choice.find(f"tei:{keep}", NS) is not None:
+                for el in choice.findall(f"tei:{drop}", NS):
+                    el.getparent().remove(el)
+    for el in b.iterfind(".//tei:figure", NS):
+        el.getparent().remove(el)
+    for el in b.iterfind(".//tei:note", NS):
+        el.getparent().remove(el)
+    for lb in b.iterfind(".//tei:lb", NS):
+        lb.tail = " " + (lb.tail or "")
+    return text(b)
+
+
 def read_doc(doc_id, tree, body):
     def refs(tag):
         out = []
@@ -183,6 +200,7 @@ def read_doc(doc_id, tree, body):
         "persons": refs("persName"),
         "places": refs("placeName"),
         "orgs": refs("orgName"),
+        "text": plain_text(body),
     }
 
 
