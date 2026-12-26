@@ -1,0 +1,362 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?xml-model href="https://tei-c.org/release/xml/tei/custom/schema/relaxng/tei_all.rng" type="application/xml" schematypens="http://relaxng.org/ns/structure/1.0"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0" xml:lang="en">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt>
+        <title xml:lang="es">Pasaporte español para el marqués Juan Bautista Orsucci, Parma 28 de julio de 1801</title>
+        <respStmt xml:id="NW">
+          <resp>Final manual transcription, verification and encoding</resp>
+          <name>Nick Webster</name>
+        </respStmt>
+      </titleStmt>
+      <publicationStmt>
+        <p>Unpublished draft</p>
+      </publicationStmt>
+      <sourceDesc>
+        <msDesc>
+          <msIdentifier>
+            <settlement>Venezia</settlement>
+            <repository>Archivio di Stato di Venezia</repository>
+            <collection>Archivio personale del console Paolo Filli</collection>
+            <idno type="shelfmark">b. 28, doc. 4</idno>
+          </msIdentifier>
+          <msContents>
+            <summary>Passport issued in Parma by the Spanish envoy Nicolás Blasco de Orozco to Giovanni Battista (Juan Bautista) Orsucci of Lucca, travelling to Venice with one servant, valid for the outward and return journey; eight visas on the verso recording the route Bologna – Ferrara – Rovigo – Boara – Padua (1–5 August 1801).</summary>
+          </msContents>
+          <physDesc>
+            <objectDesc form="sheet">
+              <supportDesc>
+                <support>
+                  <p>Engraved passport form in Spanish with the royal arms of Spain at the head and a coat of arms with lion supporters at the foot, completed by hand; visas on the verso.</p>
+                </support>
+              </supportDesc>
+            </objectDesc>
+            <sealDesc>
+              <seal type="wafer">
+                <p>Seal under a paper cover, verso, below visa 1 (Bologna)</p>
+              </seal>
+            </sealDesc>
+          </physDesc>
+          <history>
+            <origin>
+              <origPlace><placeName ref="#parma">Parma</placeName></origPlace>
+              <origDate when="1801-07-28">28 July 1801</origDate>
+            </origin>
+          </history>
+        </msDesc>
+      </sourceDesc>
+    </fileDesc>
+    <encodingDesc>
+      <editorialDecl>
+        <p>Transcription based on a machine draft, checked and corrected manually.</p>
+        <p>Original spelling preserved; abbreviations expanded with choice/abbr/expan only where the expansion is certain (probable expansions carry cert="medium"). Abbreviated months inside dates are not expanded: the normalized date is given in @when.</p>
+        <p>Text written by hand into the engraved form is enclosed in seg type="ms". Signatures and visas are handwritten throughout and are not marked.</p>
+        <p>Each visa is a div type="visa", numbered in the order of the transcription, with its own xml:lang. Line numbers (lb/@n) run continuously across recto and verso.</p>
+        <p>Dates in the French republican calendar (year IX) are converted to the Gregorian calendar in @when.</p>
+        <p>"di X" / "dalle X" / "natural de X" encoded as state type="origin", without implying birth or residence.</p>
+      </editorialDecl>
+    </encodingDesc>
+    <profileDesc>
+      <langUsage>
+        <language ident="es">Spanish</language>
+        <language ident="it">Italian</language>
+        <language ident="fr">French</language>
+        <language ident="mul">Mixed (Latin, Italian, French)</language>
+      </langUsage>
+      <calendarDesc>
+        <calendar xml:id="gregorian"><p>Gregorian calendar</p></calendar>
+        <calendar xml:id="french_republican"><p>French republican calendar, also used in the Cisalpine Republic</p></calendar>
+      </calendarDesc>
+    </profileDesc>
+  </teiHeader>
+
+  <standOff>
+    <listPerson>
+      <person xml:id="blasco_orozco">
+        <persName>
+          <forename>Nicolás</forename>
+          <surname>Blasco de Orozco</surname>
+        </persName>
+        <occupation when="1801">Enviado Extraordinario y Ministro Plenipotenciario a los Estados Unidos de la América Septentrional, con comisión en la corte de Parma</occupation>
+        <idno type="local">pers_0047</idno>
+        <note>Full style on the passport: Gómez de la Torre, de la Peña [?], y Xaraveilia; knight of the Order of St John of Jerusalem; regidor of the Señorío de Vizcaya; gentilhombre de cámara of the Infante Don Fernando de Borbón; member of the King's Council.</note>
+      </person>
+      <person xml:id="orsucci">
+        <persName xml:lang="it">
+          <forename>Giovanni Battista</forename>
+          <surname>Orsucci</surname>
+        </persName>
+        <persName xml:lang="es" type="variant">
+          <forename>Juan Bautista</forename>
+          <surname>Orsucci</surname>
+        </persName>
+        <state type="origin">
+          <label><placeName ref="#lucca">Lucca</placeName></label>
+        </state>
+        <idno type="local">pers_0048</idno>
+        <note>Called "Marquis" / "Marq." in the passport; signs himself "Conte Gianba.ta Orsucci". Travels to Venice "por asuntos propios, con un criado", together with Giorgio Mocenigo (cf. PF_28_03).</note>
+      </person>
+      <person xml:id="bottrigari">
+        <persName>
+          <forename>L.</forename>
+          <surname>Bottrigari</surname>
+        </persName>
+        <occupation when="1801">police official, Bologna</occupation>
+        <idno type="local">pers_0046</idno>
+      </person>
+      <person xml:id="lavangoni">
+        <persName>
+          <surname>Lavangoni</surname>
+        </persName>
+        <occupation when="1801">delegato di Polizia, Padova</occupation>
+        <idno type="local">pers_0051</idno>
+        <note>Signs the police visas of Padua of 5 August 1801 on PF_28_03 and PF_28_04.</note>
+      </person>
+      <person xml:id="fernando_borbon">
+        <persName xml:lang="es">Fernando de Borbón, Infante</persName>
+        <idno type="local">pers_0055</idno>
+        <note>Named in Blasco de Orozco's style. Identification with Ferdinand, Duke of Parma, to be confirmed; Wikidata to add.</note>
+      </person>
+      <person xml:id="sisperti">
+        <persName>
+          <forename>Joaquin</forename>
+          <surname>Sisperti</surname>
+        </persName>
+        <occupation when="1801">secretary of the Spanish legation</occupation>
+        <idno type="local">pers_0056</idno>
+      </person>
+      <person xml:id="chaudron_rousseau">
+        <persName>
+          <surname>Chaudron-Rousseau</surname>
+        </persName>
+        <occupation when="1801">État-major général de la 2e division, Ferrara</occupation>
+        <idno type="local">pers_0057</idno>
+        <note>Identity (which member of the Chaudron-Rousseau family) to be checked.</note>
+      </person>
+      <person xml:id="delilo">
+        <persName>
+          <surname>Delilo</surname>
+        </persName>
+        <idno type="local">pers_0058</idno>
+        <note>Signs the French visa at Rovigo under "le G.al de B.de Com.t la Polésine": either the general himself or an officer signing for him.</note>
+      </person>
+      <person xml:id="avanzi">
+        <persName>
+          <surname>Avanzi</surname>
+        </persName>
+        <occupation when="1801">delegato, Sezione di Polizia, Rovigo</occupation>
+        <idno type="local">pers_0059</idno>
+      </person>
+      <person xml:id="milacara">
+        <persName>
+          <surname>Milacara</surname>
+        </persName>
+        <occupation when="1801">Lieutenant, Austrian post at Boara</occupation>
+        <idno type="local">pers_0060</idno>
+      </person>
+    </listPerson>
+
+    <listPlace>
+      <place xml:id="parma" type="settlement">
+        <location><geo>44.79935 10.32618</geo></location>
+        <placeName xml:lang="it">Parma</placeName>
+        <placeName xml:lang="en">Parma</placeName>
+        <idno type="geonames">3171457</idno>
+      </place>
+      <place xml:id="lucca" type="settlement">
+        <location><geo>43.84369 10.50447</geo></location>
+        <placeName xml:lang="it">Lucca</placeName>
+        <placeName xml:lang="en">Lucca</placeName>
+        <idno type="geonames">3174530</idno>
+      </place>
+      <place xml:id="venezia" type="settlement">
+        <location><geo>45.43713 12.33265</geo></location>
+        <placeName xml:lang="it">Venezia</placeName>
+        <placeName xml:lang="en">Venice</placeName>
+        <idno type="geonames">3164603</idno>
+      </place>
+      <place xml:id="bizcaya" type="region">
+        <location><geo>43.25000 -2.91667</geo></location>
+        <placeName xml:lang="es">Vizcaya</placeName>
+        <placeName xml:lang="en">Biscay</placeName>
+        <idno type="geonames">3104469</idno>
+      </place>
+      <place xml:id="united_states" type="state">
+        <location><geo>39.76000 -98.50000</geo></location>
+        <placeName xml:lang="en">United States of America</placeName>
+        <idno type="geonames">6252001</idno>
+      </place>
+      <place xml:id="bologna" type="settlement">
+        <location><geo>44.49381 11.33875</geo></location>
+        <placeName xml:lang="it">Bologna</placeName>
+        <placeName xml:lang="en">Bologna</placeName>
+        <idno type="geonames">3181928</idno>
+      </place>
+      <place xml:id="ferrara" type="settlement">
+        <location><geo>44.83804 11.62057</geo></location>
+        <placeName xml:lang="it">Ferrara</placeName>
+        <placeName xml:lang="en">Ferrara</placeName>
+        <idno type="geonames">3177090</idno>
+      </place>
+      <place xml:id="rovigo" type="settlement">
+        <location><geo>45.06982 11.79022</geo></location>
+        <placeName xml:lang="it">Rovigo</placeName>
+        <placeName xml:lang="en">Rovigo</placeName>
+        <idno type="geonames">3168843</idno>
+      </place>
+      <place xml:id="polesine" type="region">
+        <location><geo>45.00000 11.75000</geo></location>
+        <placeName xml:lang="it">Polesine</placeName>
+        <placeName xml:lang="en">Polesine</placeName>
+        <idno type="geonames">3170393</idno>
+      </place>
+      <place xml:id="boara" type="settlement">
+        <location><geo>45.10809 11.78271</geo></location>
+        <placeName xml:lang="it">Boara</placeName>
+        <placeName xml:lang="it" type="modern">Boara Pisani</placeName>
+        <idno type="geonames">6535591</idno>
+        <note>Austrian post at the crossing of the Adige; identified with Boara Pisani (left bank), as opposed to Boara Polesine on the right bank.</note>
+      </place>
+      <place xml:id="padova" type="settlement">
+        <location><geo>45.40797 11.88586</geo></location>
+        <placeName xml:lang="it">Padova</placeName>
+        <placeName xml:lang="en">Padua</placeName>
+        <idno type="geonames">3171728</idno>
+      </place>
+    </listPlace>
+  </standOff>
+
+  <text xml:lang="es">
+    <body>
+      <div type="passport">
+        <pb n="1r"/>
+        <figure type="arms">
+          <figDesc>engraved royal arms of Spain with military trophies</figDesc>
+        </figure>
+        <p>
+          <lb n="1"/><persName ref="#blasco_orozco"><choice><abbr>D.n</abbr><expan>Don</expan></choice> Nicolás Blasco de Orozco, Gomez de la Torre, de la <unclear>Peña</unclear>, y Xaraveilia</persName>, Caballero del
+          <lb n="2"/><orgName>Orden de San Juan de Jerusalim</orgName>, Rexidor del muy noble, y muy Leal Señorío de <placeName ref="#bizcaya">Bizcaya</placeName>, Gen-<lb n="3" break="no"/>tilhombre de Cámara con exercicio del Serenisimo Señor Infante <persName ref="#fernando_borbon">Don Fernando de Borbon</persName>,
+          <lb n="4"/>del Consejo de <choice><abbr>S.</abbr><expan>Su</expan></choice> Magestad, y Su Enviado Extraordinario, y Ministro Plenipotenciario a los
+          <lb n="5"/><placeName ref="#united_states">Estados Unidos de la America Septentrional</placeName> <seg type="ms">y actualmente con comision
+          <lb n="6"/>en la corte de <placeName ref="#parma">Parma</placeName></seg>
+        </p>
+        <p>
+          <lb n="7"/>Por quanto conviene al servicio del Rey, doy pasaporte al <seg type="ms"><choice><abbr>S.or</abbr><expan>Señor</expan></choice> Marquis <choice><abbr>D.n</abbr><expan>Don</expan></choice> <persName ref="#orsucci">Juan Bautista
+          <lb n="8"/>Orsucci</persName>, natural de <placeName ref="#lucca">Lucca</placeName>, que pasa á <placeName ref="#venezia">Venecia</placeName> por asuntos propios, con un criado</seg>
+          <lb n="9"/>para pasar á <seg type="ms"><choice><abbr>d.ha</abbr><expan>dicha</expan></choice> <placeName ref="#venezia">Venecia</placeName> ——</seg> y Suplico á los Governadores, Comandantes, y Justizias
+          <lb n="10"/>de los Payses estrangeros, y á los de los dominios del Rey prevengo, no pongan impedimento alguno en
+          <lb n="11"/>su viage al citado <seg type="ms"><choice><abbr>S.or</abbr><expan>Señor</expan></choice> <choice><abbr>Marq.</abbr><expan>Marqués</expan></choice> <persName ref="#orsucci">Orsucci</persName></seg> antes bien le presten et auxilio, que necesitare.
+        </p>
+        <closer>
+          <dateline>En <seg type="ms"><placeName ref="#parma">Parma</placeName> á <date calendar="#gregorian" when="1801-07-28">28 de Julio 1801</date></seg></dateline>
+          <lb n="12"/>Firma del interesado:
+          <signed>
+            <lb n="13"/><persName ref="#orsucci"><roleName type="nobility">Conte</roleName> <choice><abbr>Gianba.ta</abbr><expan>Gianbattista</expan></choice> Orsucci</persName>
+          </signed>
+          <lb n="14"/><seg type="ms">Gratis vale por ida y buelta</seg>
+          <signed>
+            <lb n="15"/><persName ref="#blasco_orozco"><choice><abbr>D.n</abbr><expan>Don</expan></choice> Nicolas Blasco de
+            <lb n="16"/>Orozco</persName>
+          </signed>
+          <signed>
+            <lb n="17"/><persName ref="#sisperti">Joaquin Sisperti</persName>, <choice><abbr>Sect.io</abbr><expan>Secretario</expan></choice>
+          </signed>
+        </closer>
+        <figure type="arms">
+          <figDesc>engraved coat of arms with lion supporters, lower left</figDesc>
+        </figure>
+      </div>
+
+      <pb n="1v"/>
+
+      <div type="visa" n="1" xml:lang="it">
+        <p>
+          <lb n="18"/><choice><abbr>L.</abbr><expan cert="medium">Libertà</expan></choice> <choice><abbr>E.</abbr><expan cert="medium">Eguaglianza</expan></choice>
+          <lb n="19"/><placeName ref="#bologna">Bologna</placeName> li <date calendar="#french_republican" when="1801-08-01">tredici Termidoro <choice><abbr>A.o</abbr><expan>Anno</expan></choice> 9.o <choice><abbr>R.o</abbr><expan>Repubblicano</expan></choice></date>
+          <lb n="20"/><choice><abbr>V. B.</abbr><expan cert="medium">Visto Buono</expan></choice> <choice><abbr>p.</abbr><expan>per</expan></choice> andare a <placeName ref="#ferrara">Ferrara</placeName>, e vaglia
+          <lb n="21"/>anche <choice><abbr>p.</abbr><expan>per</expan></choice> dimorare in <choice><abbr>q.ta</abbr><expan>questa</expan></choice> commune
+          <lb n="22"/><choice><abbr>g.ni</abbr><expan>giorni</expan></choice> tre
+        </p>
+        <signed><persName ref="#bottrigari">L. Bottrigari</persName></signed>
+        <figure type="seal">
+          <figDesc>seal under a paper cover</figDesc>
+        </figure>
+      </div>
+
+      <div type="visa" n="2" xml:lang="fr">
+        <p>
+          <lb n="23"/>Vu au bureau de la <orgName>Place de <placeName ref="#bologna">Bologne</placeName></orgName>
+          <lb n="24"/>le <date calendar="#french_republican" when="1801-08-02">14 Thermidor an 9</date>.
+        </p>
+        <ab type="stamp"><stamp type="oval">PLACE DE BOLOGNE <choice><abbr>R. F.</abbr><expan>République Française</expan></choice></stamp></ab>
+        <signed>
+          <lb n="25"/><choice><abbr>p.r</abbr><expan>pour</expan></choice> le <choice><abbr>Com.t</abbr><expan>Commandant</expan></choice>
+          <lb n="26"/><gap reason="illegible" extent="1 signature"/>
+        </signed>
+      </div>
+
+      <div type="visa" n="3" xml:lang="fr">
+        <p>
+          <del rend="crossed_out"><lb n="27"/>Vu par le Commandant d'
+          <lb n="28"/>armes à <placeName ref="#ferrara">Ferrare</placeName> le <date calendar="#french_republican" when="1801-08-14">26 Ther-<lb n="29" break="no"/>midor an 9</date></del>
+        </p>
+        <note>Cancelled with a cross. 26 Thermidor IX (14 August 1801) is later than the following visas: either the reading or the date as written is wrong.</note>
+      </div>
+
+      <div type="visa" n="4" xml:lang="fr">
+        <p>
+          <lb n="30"/>Vu au Bureau de l'<orgName>Etat
+          <lb n="31"/><choice><abbr>M.or</abbr><expan>Major</expan></choice> <choice><abbr>G.al</abbr><expan>Général</expan></choice> de la 2.eme <choice><abbr>D.on</abbr><expan>Division</expan></choice></orgName>
+          <lb n="32"/><placeName ref="#ferrara">Ferrare</placeName> le <date calendar="#french_republican" when="1801-08-04">16 Thermidor</date>
+        </p>
+        <signed>
+          <lb n="33"/><persName ref="#chaudron_rousseau">Chaudron-Rousseau</persName>
+        </signed>
+      </div>
+
+      <div type="visa" n="5" xml:lang="fr">
+        <p>
+          <lb n="34"/>Vu passer à <placeName ref="#rovigo">Rovigo</placeName>, le <date calendar="#french_republican" when="1801-08-05">17 <choice><abbr>Th.or</abbr><expan>Thermidor</expan></choice> an 9</date>.
+          <lb n="35"/>le <choice><abbr>G.al</abbr><expan>Général</expan></choice> de <choice><abbr>B.de</abbr><expan>Brigade</expan></choice> <choice><abbr>Com.t</abbr><expan>Commandant</expan></choice> la <placeName ref="#polesine">Polésine</placeName>
+        </p>
+        <signed>
+          <lb n="36"/><persName ref="#delilo">Delilo</persName>
+          <lb n="37"/>primi
+        </signed>
+      </div>
+
+      <div type="visa" n="6" xml:lang="it">
+        <p>
+          <lb n="38"/><placeName ref="#rovigo">Rovigo</placeName> <date calendar="#french_republican" when="1801-08-05">17 <choice><abbr>Th.or</abbr><expan>Termidoro</expan></choice> <choice><abbr>an.o</abbr><expan>anno</expan></choice> 9.o</date>
+          <lb n="39"/>Veduto dalla <orgName>Sezione di Polizia</orgName>,
+          <lb n="40"/>a rimesso per <placeName ref="#padova">Padova</placeName>
+        </p>
+        <signed>
+          <lb n="41"/><persName ref="#avanzi">Avanzi</persName> Delegato
+        </signed>
+      </div>
+
+      <div type="visa" n="7" xml:lang="mul">
+        <p>
+          <lb n="42"/>vidi <placeName ref="#boara">Boara</placeName> li <date calendar="#gregorian" when="1801-08-05">5 Aug. 801</date>.
+        </p>
+        <signed>
+          <lb n="43"/><persName ref="#milacara">Milacara</persName>
+          <lb n="44"/>Lieutenant
+        </signed>
+      </div>
+
+      <div type="visa" n="8" xml:lang="it">
+        <p>
+          <lb n="45"/>Adì <date calendar="#gregorian" when="1801-08-05">5. Agosto 1801</date> <placeName ref="#padova">Padova</placeName>.
+          <lb n="46"/>Visto dalla <orgName>Polizia</orgName>, e rimesso
+          <lb n="47"/>per <placeName ref="#venezia">Venezia</placeName>.
+        </p>
+        <signed>
+          <lb n="48"/><persName ref="#lavangoni">Lavangoni</persName> g. delegato
+        </signed>
+      </div>
+    </body>
+  </text>
+</TEI>
