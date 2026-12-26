@@ -1,0 +1,94 @@
+.timeline-field { flex: 1 1 100%; }
+
+.timeline-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 12px;
+}
+.tl-status { font-size: .8rem; color: var(--muted); }
+.tl-status a { color: var(--link); }
+
+.timeline {
+  position: relative;
+  border: 1px solid #B9A994;
+  background: #FFFFFF;
+  padding: 0 0 2px;
+  user-select: none;
+}
+
+.tl-years {
+  display: flex;
+  border-bottom: 1px solid var(--line);
+}
+.tl-year {
+  font-size: .75rem;
+  font-weight: 700;
+  padding: 2px 6px;
+  color: var(--apricot);
+  background: var(--ink);
+  border-left: 1px solid #FFFFFF;
+  font-variant-numeric: lining-nums;
+}
+.tl-year:first-child { border-left: 0; }
+
+.tl-bars {
+  display: flex;
+  align-items: stretch;
+  height: 84px;
+  cursor: crosshair;
+  touch-action: none;
+}
+.tl-col {
+  flex: 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: center;
+  padding: 4px 1px 16px;
+  background: #F7EFE4;
+  border-left: 1px solid #FFFFFF;
+}
+.tl-col.tl-jan { border-left: 1px solid #B9A994; }
+.tl-col:first-child { border-left: 0; }
+.tl-col:hover { background: #EFE2D1; }
+.tl-bar {
+  width: 70%;
+  max-width: 22px;
+  background: var(--teal);
+  border: 1px solid #5E9599;
+  border-bottom: 0;
+}
+.tl-col.empty .tl-bar { border: 0; }
+.tl-m {
+  position: absolute;
+  bottom: 1px;
+  font-size: .62rem;
+  color: var(--muted);
+  line-height: 1.2;
+}
+.tl-col.in-range { background: var(--apricot); }
+.tl-col.in-range .tl-bar { background: var(--ink); border-color: var(--ink); }
+.tl-col.in-range .tl-m { color: var(--ink); font-weight: 700; }
+
+.tl-tip {
+  position: absolute;
+  bottom: 100%;
+  margin-bottom: 4px;
+  background: var(--ink);
+  color: #FFFFFF;
+  font-size: .78rem;
+  padding: 3px 8px;
+  white-space: nowrap;
+  pointer-events: none;
+  z-index: 5;
+}
+
+.filters select option:disabled { color: #A9A0A5; }
+.filters select { max-width: 260px; }
+
+@media (max-width: 700px) {
+  .tl-m { display: none; }
+  .tl-col { padding-bottom: 4px; }
+}

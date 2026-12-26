@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document — The Filli Papers</title>
+  <link rel="icon" href="img/logo.svg">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/doc.css">
+</head>
+<body>
+
+<header class="masthead">
+  <div class="wrap">
+    <a class="logo" href="index.html"><img src="img/logo.svg" alt=""></a>
+    <div>
+      <h1><a href="index.html">The Filli Papers</a><span class="subtitle">: A digital scholarly edition</span></h1>
+    </div>
+  </div>
+</header>
+
+<nav class="menubar">
+  <div class="wrap">
+    <a href="index.html">Home</a>
+    <a href="persons.html">Persons</a>
+    <a href="places.html">Places</a>
+    <a href="ships.html">Ships</a>
+    <a href="map.html">Map</a>
+    <a href="network.html">Network</a>
+    <a href="about.html">About</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <p class="doc-nav">
+    <a href="index.html#documents">← All documents</a>
+    <span id="prevnext"></span>
+  </p>
+
+  <section class="doc-meta">
+    <h2 id="doc-title">Loading…</h2>
+    <table class="meta">
+      <tbody id="meta-rows"></tbody>
+    </table>
+  </section>
+
+  <div class="doc-layout">
+
+    <article class="doc-text">
+      <div id="text" class="lines"></div>
+      <section id="notes-section" hidden>
+        <h3>Notes</h3>
+        <ol id="notes"></ol>
+      </section>
+    </article>
+
+    <aside class="doc-side">
+      <div class="side-box">
+        <h3>Display</h3>
+        <label><input type="checkbox" id="opt-lines" checked> Original line breaks</label>
+        <label><input type="checkbox" id="opt-abbr"> Abbreviations as written</label>
+        <label><input type="checkbox" id="opt-ms" checked> Mark handwritten insertions</label>
+        <label><input type="checkbox" id="opt-ent" checked> Highlight names</label>
+      </div>
+
+      <div class="side-box legend">
+        <span class="swatch person">Person</span>
+        <span class="swatch place">Place</span>
+        <span class="swatch ship">Ship</span>
+        <span class="swatch org">Organisation</span>
+      </div>
+
+      <div class="side-box" id="card">
+        <p class="muted">Click a highlighted name to see details.</p>
+      </div>
+    </aside>
+
+  </div>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <p><i>The Filli Papers.</i> Edited by [Your name]. Encoded in TEI P5. Version 0.1, December 2026.</p>
+    <p>Texts and data: <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> · <a href="about.html#cite">How to cite</a> · <a href="https://github.com/">Source files</a></p>
+  </div>
+</footer>
+
+<script src="js/CETEI.js"></script>
+<script>
+  const TYPE_LABELS = { crew_list: "Crew list", passport: "Passport", letter: "Letter", visa: "Visa" };
+  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const langName = code => { try { return new Intl.DisplayNames(["en"], { type: "language" }).of(code); } catch (e) { return code; } };
+  const refId = el => (el.getAttribute("ref") || "").split(/\s+/)[0].split("#").pop();
+
+  function fmtDate(d) {
+    if (!d) return "n.d.";
+    const [y, m, day] = d.split("-");
+    if (!m) return y;
+    return (day ? +day + " " : "") + MONTHS[+m - 1] + " " + y;
+  }
+
+  const id = new URLSearchParams(location.search).get("id");
+  let DATA = { docs: [], persons: {}, places: {}, ships: {} };
+
+  function docTitle(docId) {
+    const d = DATA.docs.find(x => x.id === docId);
+    return d ? (d.title || d.id) : docId;
+  }
+
+  function docLinks(ids) {
+    return ids.length
+      ? "<ul>" + ids.map(d => `<li>${d === id ? `<b>${esc(docTitle(d))}</b> (this document)` : `<a href="doc.html?id=${encodeURIComponent(d)}">${esc(docTitle(d))}</a>`}</li>`).join("") + "</ul>"
+      : "<p class='muted'>None.</p>";
+  }
+
+  function entityLink(kind, eid) {
+    const coll = kind === "place" ? DATA.places : DATA.persons;
+    const e = coll[eid];
+    return e ? `<a href="#" data-kind="${kind}" data-id="${eid}" class="card-link">${esc(e.name)}</a>` : esc(eid);
+  }
+
+  function idnoRows(idno) {
+    const urls = {
+      wikidata: v => `https://www.wikidata.org/wiki/${v}`,
+      geonames: v => `https://www.geonames.org/${v}`,
+      viaf: v => `https://viaf.org/viaf/${v}`
+    };
+    return Object.entries(idno || {}).filter(([k]) => k !== "local").map(([k, v]) =>
+      `<tr><th>${esc(k[0].toUpperCase() + k.slice(1))}</th><td>${urls[k] ? `<a href="${urls[k](v)}" target="_blank" rel="noopener">${esc(v)}</a>` : esc(v)}</td></tr>`).join("");
+  }
+
+  function showCard(kind, eid) {
+    const card = $("card");
+    let html = "";
+
+    if (kind === "person") {
+      const p = DATA.persons[eid];
+      if (!p) { card.innerHTML = `<p class="muted">No entry for “${esc(eid)}”.</p>`; return; }
+      const rows = [];
+      if (p.rank?.length) rows.push(["Rank", p.rank.map(r => esc(r.label.it || r.label.en || Object.values(r.label)[0]) + (r.when ? ` (${esc(r.when)})` : "")).join("; ")]);
+      if (p.occupation?.length) rows.push(["Occupation", p.occupation.map(esc).join("; ")]);
+      if (p.origin?.length) rows.push(["Origin", p.origin.map(x => entityLink("place", x)).join(", ")]);
+      if (p.nationality?.length) rows.push(["Nationality", p.nationality.map(x => entityLink("place", x)).join(", ")]);
+      if (p.birth || p.death) rows.push(["Dates", `${fmtDate(p.birth) === "n.d." ? "?" : fmtDate(p.birth)} – ${fmtDate(p.death) === "n.d." ? "?" : fmtDate(p.death)}`]);
+      const roles = (p.roles || []).filter(r => r.doc === id);
+      if (roles.length) rows.push(["Role here", roles.map(r => esc(r.role)).join(", ")]);
+      html = `<p class="card-kind person">Person</p>
+        <h3>${esc(p.name)}</h3>
+        <table class="card-table">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}${idnoRows(p.idno)}</table>
+        ${p.note ? `<p class="card-note">${esc(p.note)}</p>` : ""}
+        <h4>Mentioned in</h4>${docLinks(p.docs || [])}
+        <p><a href="person.html?id=${encodeURIComponent(eid)}">Full entry →</a></p>`;
+    }
+
+    if (kind === "place") {
+      const pl = DATA.places[eid];
+      if (!pl) { card.innerHTML = `<p class="muted">No entry for “${esc(eid)}”.</p>`; return; }
+      const other = Object.values(pl.names || {}).filter(n => n && n !== pl.name);
+      const rows = [];
+      if (other.length) rows.push(["Also", other.map(esc).join(", ")]);
+      if (pl.type) rows.push(["Type", esc(pl.type)]);
+      if (pl.coords) rows.push(["Coordinates", `${pl.coords[0].toFixed(3)}, ${pl.coords[1].toFixed(3)} · <a href="map.html?place=${encodeURIComponent(eid)}">map</a>`]);
+      if (pl.origin_of?.length) rows.push(["Origin of", pl.origin_of.map(x => entityLink("person", x)).join(", ")]);
+      html = `<p class="card-kind place">Place</p>
+        <h3>${esc(pl.name)}</h3>
+        <table class="card-table">${rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("")}${idnoRows(pl.idno)}</table>
+        ${pl.note ? `<p class="card-note">${esc(pl.note)}</p>` : ""}
+        <h4>Mentioned in</h4>${docLinks(pl.docs || [])}
+        <p><a href="place.html?id=${encodeURIComponent(eid)}">Full entry →</a></p>`;
+    }
+
+    if (kind === "ship") {
+      const s = DATA.ships[eid];
+      if (!s) { card.innerHTML = `<p class="muted">No entry for “${esc(eid)}”.</p>`; return; }
+      const voyages = (s.voyages || []).map(v => `<li>${fmtDate(v.date)}: ${v.route.map(r => entityLink("place", r)).join(" → ") || "route unknown"}${v.captain ? `<br><small>Captain: ${entityLink("person", v.captain)}</small>` : ""}</li>`).join("");
+      html = `<p class="card-kind ship">Ship</p>
+        <h3>${esc(s.name)}</h3>
+        <h4>Voyages</h4><ul>${voyages}</ul>
+        <h4>Mentioned in</h4>${docLinks(s.docs || [])}`;
+    }
+
+    card.innerHTML = html;
+  }
+
+  function slug(s) {
+    return s.normalize("NFKD").replace(/[\u0300-\u036f]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_|_$/g, "");
+  }
+
+  function prepareText(root) {
+    root.querySelectorAll("tei-lb").forEach(lb => {
+      const br = document.createElement("br");
+      br.className = "lb";
+      const n = document.createElement("span");
+      n.className = "ln";
+      n.textContent = lb.getAttribute("n") || "";
+      lb.replaceWith(br, n);
+    });
+
+    root.querySelectorAll("tei-pb").forEach(pb => {
+      pb.textContent = "fol. " + (pb.getAttribute("n") || "");
+    });
+
+    root.querySelectorAll("tei-choice").forEach(ch => {
+      const abbr = ch.querySelector(":scope > tei-abbr, :scope > tei-orig, :scope > tei-sic");
+      const exp = ch.querySelector(":scope > tei-expan, :scope > tei-reg, :scope > tei-corr");
+      if (abbr && exp) ch.title = abbr.textContent.trim() + " → " + exp.textContent.trim();
+    });
+
+    root.querySelectorAll("tei-gap").forEach(g => {
+      const reason = g.getAttribute("reason") || "gap";
+      const extent = g.getAttribute("extent") || (g.getAttribute("quantity") ? `${g.getAttribute("quantity")} ${g.getAttribute("unit") || ""}`.trim() : "");
+      g.textContent = `[${reason}${extent ? ": " + extent : ""}]`;
+    });
+
+    root.querySelectorAll("tei-unclear").forEach(u => u.title = "Uncertain reading");
+    root.querySelectorAll("tei-seg[type='ms']").forEach(s => s.title = "Handwritten insertion");
+
+    root.querySelectorAll("tei-figure").forEach(f => {
+      const desc = f.querySelector("tei-figdesc");
+      f.textContent = `[${f.getAttribute("type") || "figure"}${desc ? ": " + desc.textContent.trim() : ""}]`;
+    });
+
+    root.querySelectorAll("tei-date[when]").forEach(d => {
+      if (!d.parentElement.closest("tei-date")) d.title = fmtDate(d.getAttribute("when"));
+    });
+
+    root.querySelectorAll("tei-div[type='visa']").forEach(v => {
+      const h = document.createElement("div");
+      h.className = "visa-head";
+      const lang = v.getAttribute("xml:lang") || v.getAttribute("lang");
+      h.textContent = `Visa ${v.getAttribute("n") || ""}${lang ? " · " + langName(lang) : ""}`;
+      v.prepend(h);
+    });
+
+    const notes = [];
+    root.querySelectorAll("tei-note").forEach(n => {
+      notes.push(n.innerHTML);
+      const sup = document.createElement("sup");
+      sup.className = "note-ref";
+      sup.innerHTML = `<a href="#note-${notes.length}" id="ref-${notes.length}">${notes.length}</a>`;
+      n.replaceWith(sup);
+    });
+    if (notes.length) {
+      $("notes").innerHTML = notes.map((n, i) => `<li id="note-${i + 1}">${n} <a href="#ref-${i + 1}">↑</a></li>`).join("");
+      $("notes-section").hidden = false;
+    }
+
+    const bind = (sel, kind, getId) => root.querySelectorAll(sel).forEach(el => {
+      const eid = getId(el);
+      if (!eid) return;
+      el.classList.add("ent", kind);
+      el.tabIndex = 0;
+      el.dataset.kind = kind;
+      el.dataset.id = eid;
+    });
+    bind("tei-persname[ref]", "person", refId);
+    bind("tei-placename[ref]", "place", refId);
+    bind("tei-name[type='ship']", "ship", el => el.getAttribute("ref") ? refId(el) : slug(el.textContent));
+    root.querySelectorAll("tei-orgname").forEach(el => el.classList.add("org"));
+  }
+
+  function renderMeta(xml, d) {
+    const q = sel => xml.querySelector(sel);
+    const txt = sel => q(sel)?.textContent.replace(/\s+/g, " ").trim();
+    const title = txt("titleStmt > title") || d?.title || id;
+    $("doc-title").textContent = title;
+    document.title = title + " — The Filli Papers";
+
+    const rows = [];
+    const shelf = txt("msIdentifier > idno[type='shelfmark']") || d?.shelfmark;
+    const coll = txt("msIdentifier > collection");
+    const repo = txt("msIdentifier > repository");
+    if (shelf) rows.push(["Shelfmark", [repo, coll, shelf].filter(Boolean).map(esc).join(", ")]);
+    if (d?.date) rows.push(["Date", fmtDate(d.date) + (d.date_julian ? ` <span class="muted">(${fmtDate(d.date_julian)} Old Style)</span>` : "")]);
+    if (d?.place && DATA.places[d.place]) rows.push(["Place", esc(DATA.places[d.place].name)]);
+    if (d?.type) rows.push(["Type", esc(TYPE_LABELS[d.type] || d.type)]);
+    if (d?.langs?.length) rows.push(["Languages", d.langs.map(langName).join(", ")]);
+    if (d?.ships?.length) rows.push(["Ship", d.ships.map(s => esc(s.name)).join(", ")]);
+    const summary = txt("msContents > summary");
+    if (summary) rows.push(["Summary", esc(summary)]);
+    const phys = [...xml.querySelectorAll("physDesc p")].map(p => p.textContent.replace(/\s+/g, " ").trim()).filter(Boolean);
+    if (phys.length) rows.push(["Description", phys.map(esc).join(" ")]);
+    const resp = [...xml.querySelectorAll("titleStmt > respStmt")].map(r => `${esc(r.querySelector("name")?.textContent.trim() || "")} <span class="muted">(${r.querySelector("resp")?.textContent.trim() || ""})</span>`);
+    if (resp.length) rows.push(["Responsibility", resp.join("<br>")]);
+    rows.push(["Source file", `<a href="../tei/${encodeURIComponent(id)}.xml" download>Download TEI XML</a>`]);
+
+    $("meta-rows").innerHTML = rows.map(([k, v]) => `<tr><th>${k}</th><td>${v}</td></tr>`).join("");
+  }
+
+  function renderPrevNext() {
+    const sorted = [...DATA.docs].sort((a, b) => String(a.shelfmark || a.id).localeCompare(String(b.shelfmark || b.id), "en", { numeric: true }));
+    const i = sorted.findIndex(x => x.id === id);
+    if (i < 0) return;
+    const prev = sorted[i - 1], next = sorted[i + 1];
+    $("prevnext").innerHTML =
+      (prev ? `<a href="doc.html?id=${encodeURIComponent(prev.id)}">← Previous</a>` : "") +
+      (prev && next ? " | " : "") +
+      (next ? `<a href="doc.html?id=${encodeURIComponent(next.id)}">Next →</a>` : "");
+  }
+
+  async function init() {
+    if (!id) { $("doc-title").textContent = "No document selected"; return; }
+
+    const load = f => fetch(`data/${f}.json`).then(r => r.ok ? r.json() : null).catch(() => null);
+    const [docs, persons, places, ships] = await Promise.all(["docs", "persons", "places", "ships"].map(load));
+    DATA = { docs: docs || [], persons: persons || {}, places: places || {}, ships: ships || {} };
+
+    const res = await fetch(`../tei/${encodeURIComponent(id)}.xml`);
+    if (!res.ok) { $("doc-title").textContent = `Document “${id}” not found`; return; }
+    const xmlText = await res.text();
+    const xml = new DOMParser().parseFromString(xmlText, "application/xml");
+
+    renderMeta(xml, DATA.docs.find(x => x.id === id));
+    renderPrevNext();
+
+    const c = new CETEI();
+    c.makeHTML5(xmlText, dom => {
+      const text = dom.querySelector("tei-text");
+      if (!text) return;
+      prepareText(text);
+      $("text").appendChild(text);
+    });
+  }
+
+  document.addEventListener("click", e => {
+    const ent = e.target.closest(".ent");
+    const link = e.target.closest(".card-link");
+    if (link) { e.preventDefault(); showCard(link.dataset.kind, link.dataset.id); return; }
+    if (ent) {
+      document.querySelectorAll(".ent.selected").forEach(x => x.classList.remove("selected"));
+      document.querySelectorAll(`.ent[data-id="${ent.dataset.id}"]`).forEach(x => x.classList.add("selected"));
+      showCard(ent.dataset.kind, ent.dataset.id);
+    }
+  });
+  document.addEventListener("keydown", e => {
+    if (e.key === "Enter" && e.target.classList?.contains("ent")) e.target.click();
+  });
+
+  const toggle = (opt, cls, invert) => $(opt).addEventListener("change", e =>
+    $("text").classList.toggle(cls, invert ? !e.target.checked : e.target.checked));
+  toggle("opt-lines", "lines");
+  toggle("opt-abbr", "show-abbr");
+  toggle("opt-ms", "hide-ms", true);
+  toggle("opt-ent", "plain", true);
+
+  init();
+</script>
+
+</body>
+</html>

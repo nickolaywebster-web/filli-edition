@@ -6,6 +6,7 @@
   <title>The Filli Papers</title>
   <link rel="icon" href="img/logo.svg">
   <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/home.css">
 </head>
 <body>
 
@@ -35,13 +36,15 @@
   <section class="intro">
     <p>
       Documents from the archive of Paolo Filli, Consul General of Russia in Venice (1799-1802),
-      held at the Archivio di Stato di Venezia. The selection of documents features passports, crew lists, letters and appeals sent to the consul, as well as some response copies. A special attention was paid to named entity recognition, building a database of people and places mentioned in the texts.
+      held at the Archivio di Stato di Venezia. The selection of documents features passports, crew lists,
+      letters and appeals sent to the consul, as well as some response copies. A special attention was
+      paid to named entity recognition, building a database of people and places mentioned in the texts.
     </p>
     <ul class="counts">
-      <li><b id="n-docs">–</b> documents</li>
-      <li><b id="n-persons">–</b> persons</li>
-      <li><b id="n-places">–</b> places</li>
-      <li><b id="n-ships">–</b> ships</li>
+      <li><b id="n-docs">–</b> <span data-one="document" data-many="documents"></span></li>
+      <li><b id="n-persons">–</b> <span data-one="person" data-many="persons"></span></li>
+      <li><b id="n-places">–</b> <span data-one="place" data-many="places"></span></li>
+      <li><b id="n-ships">–</b> <span data-one="ship" data-many="ships"></span></li>
       <li class="years"><b id="n-years">–</b></li>
     </ul>
   </section>
@@ -54,29 +57,38 @@
         <label for="q">Search</label>
         <input id="q" type="search" placeholder="Words in the text, title or shelfmark">
       </div>
+
+      <div class="field timeline-field">
+        <div class="timeline-head">
+          <label>Date</label>
+          <span id="tl-status" class="tl-status">Click a month or drag across several months</span>
+        </div>
+        <div class="timeline" id="timeline">
+          <div class="tl-years" id="tl-years"></div>
+          <div class="tl-bars" id="tl-bars"></div>
+          <div class="tl-tip" id="tl-tip" hidden></div>
+        </div>
+      </div>
+
       <div class="field">
         <label for="f-type">Type</label>
-        <select id="f-type"><option value="">All</option></select>
+        <select id="f-type" data-facet="type"><option value="">All</option></select>
       </div>
       <div class="field">
-        <label for="f-from">From</label>
-        <select id="f-from"><option value="">Any</option></select>
-      </div>
-      <div class="field">
-        <label for="f-to">To</label>
-        <select id="f-to"><option value="">Any</option></select>
+        <label for="f-lang">Language</label>
+        <select id="f-lang" data-facet="lang"><option value="">All</option></select>
       </div>
       <div class="field">
         <label for="f-ship">Ship</label>
-        <select id="f-ship"><option value="">All</option></select>
+        <select id="f-ship" data-facet="ship"><option value="">All</option></select>
       </div>
       <div class="field">
         <label for="f-person">Person</label>
-        <select id="f-person"><option value="">All</option></select>
+        <select id="f-person" data-facet="person"><option value="">All</option></select>
       </div>
       <div class="field">
         <label for="f-place">Place</label>
-        <select id="f-place"><option value="">All</option></select>
+        <select id="f-place" data-facet="place"><option value="">All</option></select>
       </div>
       <div class="field">
         <button type="button" id="reset">Reset</button>
@@ -113,6 +125,7 @@
 <script>
   const TYPE_LABELS = { crew_list: "Crew list", passport: "Passport", letter: "Letter" };
   const MONTHS = ["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"];
+  const MONTHS_LONG = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const $ = id => document.getElementById(id);
 
   const fmtDate = d => {
@@ -121,15 +134,137 @@
     if (!m) return y;
     return (day ? +day + " " : "") + MONTHS[+m - 1] + " " + y;
   };
+  const fmtMonth = key => { const [y, m] = key.split("-"); return MONTHS_LONG[+m - 1] + " " + y; };
+  const fmtMonthShort = key => { const [y, m] = key.split("-"); return MONTHS[+m - 1] + " " + y; };
   const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
   const norm = s => String(s ?? "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+  const langName = code => { try { return new Intl.DisplayNames(["en"], { type: "language" }).of(code); } catch (e) { return code; } };
 
   let docs = [], persons = {}, places = {}, ships = {};
   let sortKey = "shelfmark", sortDir = 1;
+  let months = [];
+  let range = null;
 
-  function fillSelect(id, entries) {
-    const sel = $(id);
-    entries.forEach(([value, label]) => sel.add(new Option(label, value)));
+  const FACETS = {
+    type:   { el: "f-type",   values: d => d.type ? [d.type] : [] },
+    lang:   { el: "f-lang",   values: d => d.langs || [] },
+    ship:   { el: "f-ship",   values: d => (d.ships || []).map(s => s.id) },
+    person: { el: "f-person", values: d => d.persons || [] },
+    place:  { el: "f-place",  values: d => d.places || [] }
+  };
+  const facetLabels = {};
+
+  function matches(d, skip) {
+    const terms = norm($("q").value).split(/\s+/).filter(Boolean);
+    if (terms.length && !terms.every(t => d._hay.includes(t))) return false;
+    if (skip !== "date" && range) {
+      if (!d.month || d.month < range[0] || d.month > range[1]) return false;
+    }
+    for (const [key, f] of Object.entries(FACETS)) {
+      if (key === skip) continue;
+      const v = $(f.el).value;
+      if (v && !f.values(d).includes(v)) return false;
+    }
+    return true;
+  }
+
+  function updateFacets() {
+    for (const [key, f] of Object.entries(FACETS)) {
+      const pool = docs.filter(d => matches(d, key));
+      const counts = {};
+      pool.forEach(d => new Set(f.values(d)).forEach(v => counts[v] = (counts[v] || 0) + 1));
+      const sel = $(f.el);
+      [...sel.options].forEach(o => {
+        if (!o.value) { o.textContent = `All (${pool.length})`; return; }
+        const n = counts[o.value] || 0;
+        o.textContent = `${facetLabels[key][o.value]} (${n})`;
+        o.disabled = n === 0 && sel.value !== o.value;
+      });
+    }
+  }
+
+  function buildMonths() {
+    const keys = docs.map(d => d.month).filter(Boolean).sort();
+    if (!keys.length) return [];
+    const y0 = +keys[0].slice(0, 4), y1 = +keys.at(-1).slice(0, 4);
+    const out = [];
+    for (let y = y0; y <= y1; y++) for (let m = 1; m <= 12; m++) out.push(`${y}-${String(m).padStart(2, "0")}`);
+    return out;
+  }
+
+  function drawTimelineFrame() {
+    const years = {};
+    months.forEach(k => { const y = k.slice(0, 4); years[y] = (years[y] || 0) + 1; });
+    $("tl-years").innerHTML = Object.entries(years).map(([y, n]) =>
+      `<div class="tl-year" style="flex:${n}">${y}</div>`).join("");
+    $("tl-bars").innerHTML = months.map((k, i) =>
+      `<div class="tl-col${k.endsWith("-01") ? " tl-jan" : ""}" data-i="${i}"><div class="tl-bar"></div><span class="tl-m">${MONTHS[+k.slice(5) - 1][0]}</span></div>`).join("");
+  }
+
+  function updateTimeline() {
+    const pool = docs.filter(d => matches(d, "date"));
+    const counts = {};
+    pool.forEach(d => { if (d.month) counts[d.month] = (counts[d.month] || 0) + 1; });
+    const max = Math.max(1, ...Object.values(counts));
+    document.querySelectorAll(".tl-col").forEach(col => {
+      const k = months[+col.dataset.i];
+      const n = counts[k] || 0;
+      col.dataset.n = n;
+      const bar = col.querySelector(".tl-bar");
+      bar.style.height = n ? `${Math.max(8, n / max * 100)}%` : "0";
+      col.classList.toggle("in-range", !!range && k >= range[0] && k <= range[1]);
+      col.classList.toggle("empty", !n);
+    });
+    const undated = pool.filter(d => !d.month).length;
+    $("tl-status").innerHTML = range
+      ? `${range[0] === range[1] ? fmtMonth(range[0]) : fmtMonthShort(range[0]) + " – " + fmtMonthShort(range[1])} · <a href="#" id="tl-clear">clear</a>`
+      : `Click a month or drag across several months${undated ? ` · ${undated} undated` : ""}`;
+    const clear = $("tl-clear");
+    if (clear) clear.onclick = e => { e.preventDefault(); range = null; render(); };
+  }
+
+  function setupTimelineEvents() {
+    const bars = $("tl-bars"), tip = $("tl-tip");
+    let dragStart = null, moved = false;
+    const colAt = e => {
+      const el = document.elementFromPoint(e.clientX, e.clientY);
+      const col = el && el.closest(".tl-col");
+      return col ? +col.dataset.i : null;
+    };
+    bars.addEventListener("pointerdown", e => {
+      const i = colAt(e);
+      if (i === null) return;
+      dragStart = i; moved = false;
+      bars.setPointerCapture(e.pointerId);
+      e.preventDefault();
+    });
+    bars.addEventListener("pointermove", e => {
+      const i = colAt(e);
+      if (i !== null) {
+        const col = bars.children[i];
+        const n = +col.dataset.n || 0;
+        tip.textContent = `${fmtMonth(months[i])}: ${n} document${n === 1 ? "" : "s"}`;
+        tip.hidden = false;
+        const box = $("timeline").getBoundingClientRect(), c = col.getBoundingClientRect();
+        tip.style.left = Math.min(Math.max(0, c.left - box.left + c.width / 2 - tip.offsetWidth / 2), box.width - tip.offsetWidth) + "px";
+      }
+      if (dragStart !== null && i !== null && i !== dragStart) {
+        moved = true;
+        const a = Math.min(dragStart, i), b = Math.max(dragStart, i);
+        range = [months[a], months[b]];
+        updateTimeline();
+      }
+    });
+    bars.addEventListener("pointerup", e => {
+      if (dragStart === null) return;
+      if (!moved) {
+        const k = months[dragStart];
+        range = range && range[0] === k && range[1] === k ? null : [k, k];
+      }
+      dragStart = null;
+      render();
+    });
+    bars.addEventListener("pointerleave", () => { if (dragStart === null) tip.hidden = true; });
   }
 
   function snippet(text, terms) {
@@ -137,8 +272,7 @@
     let pos = -1;
     for (const t of terms) { pos = n.indexOf(t); if (pos >= 0) break; }
     if (pos < 0) return "";
-    const start = Math.max(0, pos - 60);
-    const end = Math.min(text.length, pos + 120);
+    const start = Math.max(0, pos - 60), end = Math.min(text.length, pos + 120);
     let out = esc(text.slice(start, end));
     for (const t of terms) {
       const re = new RegExp("(" + t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + ")", "gi");
@@ -149,29 +283,12 @@
 
   function render() {
     const terms = norm($("q").value).split(/\s+/).filter(Boolean);
-    const type = $("f-type").value, from = $("f-from").value, to = $("f-to").value;
-    const ship = $("f-ship").value, person = $("f-person").value, place = $("f-place").value;
-
-    const rows = docs.filter(d => {
-      const year = d.date ? d.date.slice(0, 4) : "";
-      if (type && d.type !== type) return false;
-      if (from && (!year || year < from)) return false;
-      if (to && (!year || year > to)) return false;
-      if (ship && !d.ships.some(s => s.id === ship)) return false;
-      if (person && !d.persons.includes(person)) return false;
-      if (place && !d.places.includes(place)) return false;
-      if (terms.length) {
-        const hay = d._hay;
-        if (!terms.every(t => hay.includes(t))) return false;
-      }
-      return true;
-    }).sort((a, b) => {
+    const rows = docs.filter(d => matches(d)).sort((a, b) => {
       const x = a[sortKey] ?? "", y = b[sortKey] ?? "";
-      return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", {numeric: true})) * sortDir;
+      return (typeof x === "number" ? x - y : String(x).localeCompare(String(y), "en", { numeric: true })) * sortDir;
     });
 
     $("result-count").textContent = `Showing ${rows.length} of ${docs.length} documents`;
-
     $("doc-rows").innerHTML = rows.length ? rows.map(d => {
       const snip = terms.length ? snippet(d.text || "", terms) : "";
       return `
@@ -186,6 +303,15 @@
 
     document.querySelectorAll("th[data-sort]").forEach(th =>
       th.setAttribute("aria-sort", th.dataset.sort === sortKey ? (sortDir === 1 ? "ascending" : "descending") : "none"));
+
+    updateFacets();
+    updateTimeline();
+  }
+
+  function fillSelect(key, entries) {
+    facetLabels[key] = Object.fromEntries(entries);
+    const sel = $(FACETS[key].el);
+    entries.forEach(([value, label]) => sel.add(new Option(label, value)));
   }
 
   Promise.all(["docs", "persons", "places", "ships"].map(f =>
@@ -195,6 +321,7 @@
     docs = d.map(x => ({
       ...x,
       n: x.persons.length,
+      month: x.date && x.date.length >= 7 ? x.date.slice(0, 7) : null,
       typeLabel: TYPE_LABELS[x.type] || x.type || "",
       _hay: norm([x.title, x.shelfmark, x.text].join(" "))
     }));
@@ -203,28 +330,36 @@
     $("n-persons").textContent = Object.keys(persons).length;
     $("n-places").textContent = Object.keys(places).length;
     $("n-ships").textContent = Object.keys(ships).length;
-
+    document.querySelectorAll(".counts span[data-one]").forEach(sp => {
+      const n = +sp.previousElementSibling.textContent;
+      sp.textContent = n === 1 ? sp.dataset.one : sp.dataset.many;
+    });
     const years = [...new Set(docs.map(x => x.date?.slice(0, 4)).filter(Boolean))].sort();
     $("n-years").textContent = years.length ? (years.length === 1 ? years[0] : `${years[0]}–${years.at(-1)}`) : "–";
 
     const byName = (a, b) => a[1].localeCompare(b[1]);
-    fillSelect("f-type", [...new Set(docs.map(x => x.type).filter(Boolean))].map(t => [t, TYPE_LABELS[t] || t]).sort(byName));
-    fillSelect("f-from", years.map(y => [y, y]));
-    fillSelect("f-to", years.map(y => [y, y]));
-    fillSelect("f-ship", Object.entries(ships).map(([id, v]) => [id, v.name]).sort(byName));
-    fillSelect("f-person", Object.entries(persons).filter(([, v]) => v.docs.length)
+    fillSelect("type", [...new Set(docs.map(x => x.type).filter(Boolean))].map(t => [t, TYPE_LABELS[t] || t]).sort(byName));
+    fillSelect("lang", [...new Set(docs.flatMap(x => x.langs || []))].map(l => [l, langName(l)]).sort(byName));
+    fillSelect("ship", Object.entries(ships).map(([id, v]) => [id, v.name]).sort(byName));
+    fillSelect("person", Object.entries(persons).filter(([, v]) => v.docs.length)
       .map(([id, v]) => [id, v.surname ? `${v.surname}, ${v.forename || ""}`.trim().replace(/,$/, "") : v.name]).sort(byName));
-    fillSelect("f-place", Object.entries(places).filter(([, v]) => v.docs.length).map(([id, v]) => [id, v.name]).sort(byName));
+    fillSelect("place", Object.entries(places).filter(([, v]) => v.docs.length).map(([id, v]) => [id, v.name]).sort(byName));
+
+    months = buildMonths();
+    if (months.length) { drawTimelineFrame(); setupTimelineEvents(); }
+    else $("timeline").hidden = true;
 
     render();
-  }).catch(() => {
+  }).catch(err => {
+    console.error(err);
     $("doc-rows").innerHTML = `<tr><td colspan="5">The data could not be loaded.</td></tr>`;
   });
 
-  ["q", "f-type", "f-from", "f-to", "f-ship", "f-person", "f-place"].forEach(id =>
-    $(id).addEventListener("input", render));
+  $("q").addEventListener("input", render);
+  Object.values(FACETS).forEach(f => $(f.el).addEventListener("change", render));
   $("reset").addEventListener("click", () => {
     document.querySelector(".filters").reset();
+    range = null;
     render();
   });
   document.querySelectorAll("th[data-sort]").forEach(th => th.addEventListener("click", () => {

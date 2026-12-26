@@ -84,6 +84,9 @@ def read_persons(tree, persons):
                        for r in refs_of(pn.get("ref"))],
             "rank": [{"when": s.get("when"), "label": labels(s)}
                      for s in p.iterfind("tei:state[@type='rank']", NS)],
+            "birth": first(p, "tei:birth/@when"),
+            "death": first(p, "tei:death/@when"),
+            "note": text(p.find("tei:note", NS)),
             "idno": idnos(p),
             "docs": [],
             "roles": [],
@@ -107,6 +110,7 @@ def read_places(tree, places):
             "names": {n.get(XML_LANG) or "": text(n) for n in pl.iterfind("tei:placeName", NS)},
             "type": pl.get("type"),
             "coords": coords,
+            "note": text(pl.find("tei:note", NS)),
             "idno": idnos(pl),
             "docs": [],
             "origin_of": [],
@@ -154,6 +158,14 @@ def plain_text(body):
     return text(b)
 
 
+def doc_langs(body):
+    out = []
+    for v in [body.get(XML_LANG)] + body.xpath(".//@xml:lang"):
+        if v and v not in out:
+            out.append(v)
+    return out
+
+
 def read_doc(doc_id, tree, body):
     def refs(tag):
         out = []
@@ -186,10 +198,12 @@ def read_doc(doc_id, tree, body):
     return {
         "id": doc_id,
         "title": first(tree, "//tei:titleStmt/tei:title"),
+        "summary": first(tree, "//tei:msContents/tei:summary"),
         "shelfmark": first(tree, "//tei:msIdentifier/tei:idno[@type='shelfmark']"),
         "type": first(body, ".//tei:div/@type"),
         "date": first(tree, "//tei:correspAction[@type='sent']/tei:date/@when")
                 or first(tree, "//tei:creation//tei:date/@when")
+                or first(tree, "//tei:origDate/@when")
                 or first(body, ".//tei:dateline//tei:date/@when")
                 or first(body, ".//tei:date/@when"),
         "date_julian": first(body, ".//tei:date[@calendar='#julian']/@when-custom"),
@@ -200,6 +214,7 @@ def read_doc(doc_id, tree, body):
         "persons": refs("persName"),
         "places": refs("placeName"),
         "orgs": refs("orgName"),
+        "langs": doc_langs(body),
         "text": plain_text(body),
     }
 

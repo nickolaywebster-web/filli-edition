@@ -1,0 +1,163 @@
+/* document page */
+
+.doc-nav {
+  display: flex;
+  justify-content: space-between;
+  font-size: .9rem;
+  margin: 0 0 16px;
+}
+
+.doc-meta {
+  background: var(--surface);
+  border: 1px solid #B9A994;
+  padding: 18px 20px 6px;
+  margin-bottom: 24px;
+}
+.doc-meta h2 { margin: 0 0 12px; font-size: 1.25rem; }
+table.meta { border-collapse: collapse; width: 100%; font-size: .9rem; margin-bottom: 12px; }
+.meta th, .meta td { text-align: left; vertical-align: top; padding: 6px 12px 6px 0; border-top: 1px solid var(--line); }
+.meta th { width: 150px; color: var(--muted); font-weight: 700; white-space: nowrap; }
+.muted { color: var(--muted); }
+
+.doc-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 320px;
+  gap: 28px;
+  align-items: start;
+}
+
+.doc-text {
+  background: var(--surface);
+  border: 1px solid #B9A994;
+  padding: 24px 28px 24px 0;
+}
+#text {
+  position: relative;
+  padding-left: 64px;
+  line-height: 1.9;
+}
+
+#text tei-text, #text tei-body, #text tei-div, #text tei-p, #text tei-ab, #text tei-head,
+#text tei-closer, #text tei-dateline, #text tei-signed, #text tei-list, #text tei-item,
+#text tei-figure, #text tei-pb { display: block; }
+
+#text tei-p, #text tei-ab, #text tei-closer { margin: 0 0 1em; }
+#text tei-head { font-weight: 700; margin-bottom: 1em; }
+#text tei-ab[type="number"] { text-align: right; }
+#text tei-signed { text-align: right; margin-top: .3em; }
+#text tei-dateline { margin-top: .6em; }
+#text tei-list { margin: 0 0 1em; }
+#text tei-item { margin: 0; }
+#text tei-label { font-weight: 700; margin-right: .4em; }
+#text tei-list[rend="brace"] {
+  margin: .2em 0 .4em 1.2em;
+  padding-left: .8em;
+  border-left: 2px solid #B9A994;
+}
+#text tei-hi[rend="superscript"] { vertical-align: super; font-size: .7em; line-height: 0; }
+#text tei-figure, #text tei-gap, #text tei-stamp { color: var(--muted); font-style: italic; }
+#text tei-figure { font-size: .9em; }
+#text tei-stamp::before { content: "[stamp: "; }
+#text tei-stamp::after { content: "]"; }
+#text tei-unclear { border-bottom: 1px dotted var(--muted); }
+#text tei-unclear::after { content: "(?)"; font-size: .7em; color: var(--muted); }
+#text tei-pb {
+  margin: 1.4em 0 .8em;
+  padding-top: .4em;
+  border-top: 1px dashed #B9A994;
+  font-size: .8rem;
+  color: var(--muted);
+}
+#text tei-pb:first-child { margin-top: 0; border-top: 0; padding-top: 0; }
+#text tei-div[type="visa"] {
+  margin: 0 0 1.2em;
+  padding: .4em 0 .2em .8em;
+  border-left: 3px solid var(--teal);
+}
+.visa-head { font-size: .8rem; font-weight: 700; color: var(--muted); }
+
+#text tei-choice > tei-abbr, #text tei-choice > tei-orig, #text tei-choice > tei-sic { display: none; }
+#text.show-abbr tei-choice > tei-abbr, #text.show-abbr tei-choice > tei-orig, #text.show-abbr tei-choice > tei-sic { display: inline; }
+#text.show-abbr tei-choice > tei-expan, #text.show-abbr tei-choice > tei-reg, #text.show-abbr tei-choice > tei-corr { display: none; }
+#text tei-choice { border-bottom: 1px dotted #B9A994; cursor: help; }
+
+#text tei-seg[type="ms"] { font-style: italic; }
+#text.hide-ms tei-seg[type="ms"] { font-style: normal; }
+
+#text br.lb { display: none; }
+#text .ln { display: none; }
+#text.lines br.lb { display: inline; }
+#text.lines .ln {
+  display: inline;
+  position: absolute;
+  left: 0;
+  width: 44px;
+  text-align: right;
+  font-size: .7rem;
+  line-height: calc(1.9 * 16px);
+  color: #9A8B80;
+  user-select: none;
+  font-variant-numeric: lining-nums;
+}
+#text.lines tei-p > br.lb:first-child, #text.lines tei-ab > br.lb:first-child,
+#text.lines tei-head > br.lb:first-child, #text.lines tei-item > br.lb:first-child,
+#text.lines tei-dateline > br.lb:first-child, #text.lines tei-signed > br.lb:first-child,
+#text.lines tei-seg > br.lb:first-child { display: none; }
+
+.ent { cursor: pointer; border-radius: 2px; padding: 0 1px; }
+.ent.person { background: var(--person); }
+.ent.place { background: var(--place); }
+.ent.ship { background: var(--ship); }
+#text tei-orgname.org { border-bottom: 2px solid var(--orange); }
+.ent.selected { outline: 2px solid var(--ink); }
+.ent:focus { outline: 2px solid var(--orange); }
+#text.plain .ent { background: none; }
+#text.plain tei-orgname.org { border-bottom: 0; }
+
+.note-ref a { text-decoration: none; font-weight: 700; padding: 0 2px; }
+#notes-section { margin-left: 64px; border-top: 1px solid var(--line); padding-top: 8px; font-size: .85rem; }
+#notes-section h3 { font-size: .95rem; margin: 0 0 6px; }
+
+.doc-side { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow: auto; }
+.side-box {
+  background: var(--surface);
+  border: 1px solid #B9A994;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+  font-size: .88rem;
+}
+.side-box h3 { font-size: .95rem; margin: 0 0 8px; }
+.side-box label { display: block; margin: 4px 0; cursor: pointer; }
+.side-box input[type="checkbox"] { accent-color: var(--ink); margin-right: 6px; }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 10px; }
+.swatch { padding: 1px 6px; }
+.swatch.person { background: var(--person); }
+.swatch.place { background: var(--place); }
+.swatch.ship { background: var(--ship); }
+.swatch.org { border-bottom: 2px solid var(--orange); }
+
+#card h3 { margin: 0 0 8px; font-size: 1.1rem; }
+#card h4 { margin: 12px 0 4px; font-size: .85rem; color: var(--muted); }
+#card ul { margin: 0; padding-left: 1.1em; }
+#card li { margin: 2px 0; }
+.card-kind {
+  display: inline-block;
+  margin: 0 0 6px;
+  padding: 0 6px;
+  font-size: .75rem;
+  font-weight: 700;
+}
+.card-kind.person { background: var(--person); }
+.card-kind.place { background: var(--place); }
+.card-kind.ship { background: var(--ship); }
+.card-table { border-collapse: collapse; width: 100%; }
+.card-table th, .card-table td { text-align: left; vertical-align: top; padding: 3px 8px 3px 0; border-top: 1px solid var(--line); }
+.card-table th { color: var(--muted); white-space: nowrap; width: 1%; }
+.card-note { font-style: italic; color: var(--muted); margin: 8px 0 0; }
+
+@media (max-width: 900px) {
+  .doc-layout { grid-template-columns: 1fr; }
+  .doc-side { position: static; max-height: none; }
+  #text { padding-left: 48px; }
+  #text.lines .ln { width: 32px; }
+}
